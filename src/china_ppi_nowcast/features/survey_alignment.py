@@ -120,6 +120,7 @@ def build_feature_vintage(
     carry_weight: float = 0.5,
     availability_basis: str = "strict",
     impute_missing_first: bool = False,
+    midpoint_first_windows=(),
 ) -> FeatureVintage:
     if not 0 <= carry_weight <= 1:
         raise ValueError("carry_weight must lie in [0, 1]")
@@ -129,7 +130,10 @@ def build_feature_vintage(
     windows = set(zip(available.get("release_month", []), available.get("window", [])))
     vintage = target_vintage(target_month, windows)
     prior = str(month - 1)
-    can_impute = (impute_missing_first
+    allowed = set(midpoint_first_windows)
+    if impute_missing_first:
+        allowed.add(target_month)
+    can_impute = (target_month in allowed
                   and (target_month, Window.FIRST.value) not in windows
                   and (prior, Window.THIRD.value) in windows
                   and (target_month, Window.SECOND.value) in windows)
@@ -150,16 +154,19 @@ def build_feature_vintage(
     ].copy()
     table = _log_price_table(available)
     imputations = {}
-    if can_impute:
-        left = np.exp(_column(table, prior, Window.THIRD))
-        right = np.exp(_column(table, target_month, Window.SECOND))
+    for missing_month in (prior, target_month):
+        if missing_month not in allowed or (missing_month, Window.FIRST.value) in windows:
+            continue
+        left_month = str(parse_target_month(missing_month) - 1)
+        left = np.exp(_column(table, left_month, Window.THIRD))
+        right = np.exp(_column(table, missing_month, Window.SECOND))
         midpoint = (left + right) / 2.0
         if not midpoint.notna().any():
             raise AwaitingSourceRelease("no matching product prices for midpoint imputation")
-        table[(target_month, Window.FIRST.value)] = np.log(midpoint)
-        imputations[f"{target_month}:1-10"] = {
+        table[(missing_month, Window.FIRST.value)] = np.log(midpoint)
+        imputations[f"{missing_month}:1-10"] = {
             "method": "arithmetic_midpoint_absolute_price",
-            "left": f"{prior}:21-end", "right": f"{target_month}:11-20",
+            "left": f"{left_month}:21-end", "right": f"{missing_month}:11-20",
             "matched_products": int(midpoint.notna().sum()),
             "note": "Reconstructed scenario with later 11-20 prices, not a genuine early vintage",
         }

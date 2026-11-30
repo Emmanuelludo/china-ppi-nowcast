@@ -7,6 +7,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from .data import canonicalize,feature_row,digest,VARIANTS
+from ..features import midpoint_first_windows
 from .train import write_json
 
 
@@ -21,15 +22,12 @@ def run(root,bundle,month,as_of):
         raise ValueError('target actual already public; prospective inference prohibited')
     if pd.Timestamp(manifest['training_actual_cutoff'])>cutoff: raise ValueError('model training used later target releases')
     x=canonicalize(pd.read_csv(root/'data/processed/nbs_ten_day_observations.csv.gz'))
-    policy_path=root/'config/holiday_imputation.json'
-    policy=json.loads(policy_path.read_text()) if policy_path.exists() else {}
-    # Explicitly opt in by month. Historical training and other months remain unchanged.
-    midpoint_first=month in policy.get('midpoint_first_windows',[])
+    allowed=midpoint_first_windows(root)
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
     outputs=[];pending=[]
     from ..model_policy import is_active
     for variant in VARIANTS:
-        try:features,meta=feature_row(x,catalog,month,variant,cutoff,True,impute_missing_first=midpoint_first)
+        try:features,meta=feature_row(x,catalog,month,variant,cutoff,True,midpoint_first_windows=allowed)
         except ValueError as e:
             if 'unavailable source release' not in str(e): raise
             pending.append(dict(variant=variant,reason=str(e)));continue

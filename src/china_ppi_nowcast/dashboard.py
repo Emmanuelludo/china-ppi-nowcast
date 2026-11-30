@@ -113,8 +113,9 @@ def write_dashboard(root,manifest,requested_month,as_of):
   'Current-month forecasts are available below.' if data['current_available'] else '⏳ **Awaiting the current month’s price releases. No current-month projection has been generated.**', '',
   f"Report refreshed: {as_of.split('T')[0]}. Saved forecast timestamps are preserved.",'']
  if live_url:lines[2:2]=[f'**[Open the live PPI dashboard]({live_url})** — model forecasts, accuracy and source dates.','']
- if any(r.get('imputations') for r in data['forecasts'] if r['month']==latest):
-  lines += ['**October holiday imputation:** the cancelled 1–10 NBS period is estimated at the per-product arithmetic midpoint of September 21–30 and October 11–20. Results labelled Early month, Early + carry-in, and Two-survey period are reconstructed scenarios produced only after October 11–20 was published—not genuinely early-month forecasts. The 20th-to-20th estimates use observed prices only.','']
+ adjustments={k:v for r in data['forecasts'] if r['month']==latest for k,v in r.get('imputations',{}).items()}
+ for window,detail in sorted(adjustments.items()):
+  lines += [f"**Holiday adjustment for {window}.** Affected timings use the per-product midpoint of {detail['left']} and {detail['right']}. The 20th-to-20th estimates use observed prices.",'']
  if selected:
   values=sorted(r['prediction'] for r in selected);n=len(values);median=(values[(n-1)//2]+values[n//2])/2
   lines += [f"## Latest available forecasts: {month_name(latest)}",'',

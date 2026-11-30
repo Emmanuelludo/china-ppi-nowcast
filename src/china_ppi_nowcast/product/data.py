@@ -103,26 +103,26 @@ def available(x,cutoff,realtime=True):
     return selected.merge(snap[['observation_period','content_sha256']],on=['observation_period','content_sha256'])
 
 
-def feature_row(x,catalog,month,variant,cutoff,realtime=True,impute_missing_first=False):
+def feature_row(x,catalog,month,variant,cutoff,realtime=True,impute_missing_first=False,midpoint_first_windows=()):
     if variant not in VARIANTS: raise ValueError('unknown timing specification')
     x=available(x,cutoff,realtime); ids=sorted(catalog['products']); sources={}; baskets=set(); imputations={}
     prior=str(pd.Period(month,freq='M')-1)
+    allowed=set(midpoint_first_windows)
+    if impute_missing_first: allowed.add(month)
     def price(m,w):
         g=x[x.release_month.eq(m)&x.window.eq(w)]
         if g.empty:
-            if impute_missing_first and m==month and w=='1-10':
-                # The October 2026 first-window NBS survey was cancelled.
-                # Midpoint is per-product in *absolute levels*, never in percentage changes.
-                # Only the requested target window may be imputed; source inputs stay immutable.
-                left=price(prior,'21-end')
-                right=price(month,'11-20')
+            if m in allowed and w=='1-10':
+                left_month=str(pd.Period(m,freq='M')-1)
+                left=price(left_month,'21-end')
+                right=price(m,'11-20')
                 midpoint=(left+right)/2.0
                 matched=int(midpoint.notna().sum())
                 if not matched:
                     raise ValueError('QA: no matched products for midpoint imputation')
-                imputations[f'{month}:1-10']=dict(
+                imputations[f'{m}:1-10']=dict(
                     method='arithmetic_midpoint_absolute_price',
-                    left=f'{prior}:21-end',right=f'{month}:11-20',
+                    left=f'{left_month}:21-end',right=f'{m}:11-20',
                     matched_products=matched,unmatched_products=int(midpoint.isna().sum()),
                     note='Scenario reconstruction, not an observed NBS 1-10 release; requires right-bound release.')
                 return midpoint

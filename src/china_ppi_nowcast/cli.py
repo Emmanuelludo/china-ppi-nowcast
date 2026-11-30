@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .features import build_feature_vintage
+from .features import build_feature_vintage, midpoint_first_windows
 from .forecast import create_forecast
 from .ingest import NBSClient, ingest_nbs, ingest_nbs_history, rebuild_actuals_from_snapshots
 from .modeling import train_bundle, train_project_bundles
@@ -96,7 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "build-features":
         observations = pd.read_csv(root / "data" / "processed" / "nbs_ten_day_observations.csv.gz")
         vintage = build_feature_vintage(
-            observations, args.target_month, args.as_of, float(config["first_survey_carry_weight"])
+            observations, args.target_month, args.as_of, float(config["first_survey_carry_weight"]),
+            midpoint_first_windows=midpoint_first_windows(root),
         )
         output = root / (args.output or f"data/processed/vintages/{args.target_month}/{vintage.manifest['feature_hash'][:16]}")
         atomic_write_csv(output / "features.csv", vintage.frame)

@@ -35,7 +35,8 @@ for r in rows:
    assert len(stored)==50 and len(fresh)==50,'Source product panel mismatch'
    assert np.allclose(fresh.price_cny,stored.price_cny,rtol=0,atol=1e-9),'Raw source absolute prices differ'
    verified_sources.add(sha)
- values,rebuilt=feature_row(x,json.loads((forecast_bundle/'catalog.json').read_text()),r['target_month'],r['variant'],r['as_of'],True)
+ values,rebuilt=feature_row(x,json.loads((forecast_bundle/'catalog.json').read_text()),r['target_month'],r['variant'],r['as_of'],True,
+     midpoint_first_windows=[key.split(':')[0] for key in frozen.get('imputations',{})])
  assert digest({k:v for k,v in frozen.items() if k not in ('feature_hash','as_of')})==frozen['feature_hash'],'Frozen feature content hash differs'
  for key in frozen:
   if key not in ('values','feature_hash','as_of'):assert rebuilt[key]==frozen[key],'Frozen source/feature metadata differs: '+key

@@ -342,8 +342,11 @@ def predict_bundle(bundle_dir: Path, features: pd.DataFrame, require_validated: 
     manifest, models = load_bundle(bundle_dir, require_validated=require_validated)
     predictions: list[dict[str, object]] = []
     from ..model_policy import is_active
+    survey_empty = "global__n_products" in features and features["global__n_products"].eq(0).any()
     for entry in manifest["models"]:
         if not is_active(entry["key"]):
+            continue
+        if survey_empty and entry["key"] in {spec.key for spec in CORE_MODEL_SPECS}:
             continue
         columns = entry["feature_columns"]
         X = features.reindex(columns=columns).apply(pd.to_numeric, errors="coerce")

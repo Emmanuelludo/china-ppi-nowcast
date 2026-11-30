@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .features.survey_alignment import AwaitingSourceRelease
 from .forecast import create_forecast
 from .evaluation import write_registry_evaluation
 from .ingest import NBSClient, ingest_nbs
@@ -82,7 +83,8 @@ def run_pipeline(root: Path, target_month: str | None = None, as_of: str | None 
     except (FileNotFoundError, RuntimeError, ValueError) as exc:
         message = str(exc)
         expected = (
-            "model bundle" in message
+            isinstance(exc, AwaitingSourceRelease)
+            or "model bundle" in message
             or "not marked validated" in message
             or "lacks prior" in message
             or "no processed NBS observations" in message

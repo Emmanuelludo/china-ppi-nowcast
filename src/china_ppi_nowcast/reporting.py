@@ -70,7 +70,9 @@ def write_product_reports(root,manifest,catalog,month,as_of,outputs,pending):
            '', '## Product-price models', '',
            'All values are predicted official PPI MoM percentages. A dash means that model/timing combination has no saved output.', '']
     if imputations:
-        intro += ['**Holiday-imputed scenario:** the cancelled first ten-day window is estimated separately for each product as the midpoint of the prior 21–end and current 11–20 observed price levels. This estimate uses information released on the later date; the early-labelled model variants are NOT genuine early-month vintages.', '']
+        for window, detail in sorted(imputations.items()):
+            intro += [f"**Holiday adjustment for {window}.** Each matched product uses the midpoint of its observed {detail['left']} and {detail['right']} prices. " +
+                      ("Early-labelled scenarios require the later release." if window.startswith(month + ':') else "The adjustment applies to the comparison month."), '']
     lines=intro+matrix_table(outputs)
     lines+=['','## Stable-product sensitivity','','These models use only series with complete coverage in their training sample.','']+matrix_table(outputs,'stable')
     lines+=['','## Direct market-price tracker','',
