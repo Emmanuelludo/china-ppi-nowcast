@@ -8,7 +8,9 @@
 
 Current-month forecasts are available below.
 
-Report refreshed: 2026-11-30. Saved forecast timestamps are preserved.
+Report refreshed: 2026-12-01. Saved forecast timestamps are preserved.
+
+**Holiday adjustment for 2026-10:1-10.** Affected timings use the per-product midpoint of 2026-09:21-end and 2026-10:11-20. The 20th-to-20th estimates use observed prices.
 
 ## Latest available forecasts: November 2026
 

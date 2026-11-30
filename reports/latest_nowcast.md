@@ -1,20 +1,20 @@
 # Survey-aligned benchmark forecasts
 
 - Target month: **2026-11**
-- Frozen cutoff: **2026-11-24T20:52:51.519072+08:00**
+- Frozen cutoff: **2026-12-01T02:53:17.883640+08:00**
 - Information set: **final**
-- First-window imputation: **none**
-- Comparable products: **0**
-- Model median: **+0.542% MoM**
-- Model range: **-0.232% to +0.914% MoM**
+- First-window imputation: **midpoint reconstruction for 2026-10:1-10**
+- Comparable products: **50**
+- Model median: **-0.251% MoM**
+- Model range: **-0.309% to -0.189% MoM**
 
 | Model | Estimate (% MoM) |
 |---|---:|
-| Gradient boosting | +0.453 |
-| Economic + ML hybrid | +0.631 |
-| Product-level ridge | +0.914 |
-| Sector-first aggregation | +0.843 |
-| Random forest | +0.334 |
+| Gradient boosting | -0.274 |
+| Economic + ML hybrid | -0.253 |
+| Product-level ridge | -0.250 |
+| Sector-first aggregation | -0.309 |
+| Random forest | -0.189 |
 | 20th-to-20th direct trimmed index | -2.591 |
 | 20th-to-20th product ridge | -0.232 |
 
