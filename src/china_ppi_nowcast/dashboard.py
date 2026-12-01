@@ -124,8 +124,7 @@ def write_dashboard(root,manifest,requested_month,as_of):
   actual = f"{a['value']:+.2f}%" if a else 'Pending'
   error = f"{r['prediction']-a['value']:+.2f}" if a else '—'
   lines.append(f"| {month_name(r['month'])} | {r['prediction']:+.2f}% | {r['low']:+.2f}% to {r['high']:+.2f}% | {actual} | {error} |")
- lines += ['', 'The headline is the median of sector-first regression, economic/ML hybrid and product ridge. These had the lowest mean absolute errors over 115 shared validation months. All three use the full product panel and compare days 11–20 with the same window a month earlier. The range spans their lowest and highest forecasts.',
-           '', '[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)']
+ lines += ['', '[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)']
  for name in ('README.md','latest_nowcast.md','product_latest.md'):
   (root/'reports'/name).write_text('\n'.join(lines)+'\n')
  template=Path(__file__).with_name('dashboard_template.html').read_text()
