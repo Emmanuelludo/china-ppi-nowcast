@@ -72,6 +72,27 @@ def build_data(root,manifest,requested_month,as_of):
   current_available=any(r['month']==requested_month for r in result),timings=TIMINGS,timing_help=TIMING_HELP,forecasts=result,
   actuals=sorted(actuals,key=lambda a:(a['month'],a['published_at'])),schema_version=1)
 
+# Three lowest validation MAEs across 115 common 11–20 full-panel months through August 2026.
+HEADLINE_MODELS = ('sector_first', 'economic_ml_hybrid', 'ridge')
+
+
+def ensemble_forecasts(rows):
+    by_month = {}
+    for row in rows:
+        if row['model'] in HEADLINE_MODELS and row['panel'] == 'union' and row['timing'] == 'twentieth':
+            by_month.setdefault(row['month'], {})[row['model']] = row
+    forecasts = []
+    for month, members in sorted(by_month.items(), reverse=True):
+        if len(members) != len(HEADLINE_MODELS):
+            continue
+        prices = {model: members[model]['prediction'] for model in HEADLINE_MODELS}
+        low, median, high = sorted(prices.values())
+        forecasts.append(dict(month=month, prediction=median, low=low, high=high, members=prices,
+                              frozen_at=max((r['frozen_at'] for r in members.values()), key=datetime.fromisoformat),
+                              data_cutoff=max((r['data_cutoff'] for r in members.values()), key=datetime.fromisoformat)))
+    return forecasts
+
+
 def write_dashboard(root,manifest,requested_month,as_of):
  root=Path(root);data=build_data(root,manifest,requested_month,as_of)
  dashboard_config=root/'config/dashboard.json'
@@ -83,29 +104,27 @@ def write_dashboard(root,manifest,requested_month,as_of):
  state_path=root/'data/adaptive/state.json'
  state=json.loads(state_path.read_text()) if state_path.exists() else None
  data['adaptive']=dict(monitored_models=len(state['champions']),active_trials=sum(c['status']=='testing' for c in state['cycles'].values()),queued_refits=sum(c['status']=='requested' for c in state['cycles'].values())) if state else None
- forecasts = sorted((r for r in data['forecasts'] if
-                     (r['model'], r['panel'], r['timing']) == ('ridge', 'union', 'twentieth')),
-                    key=lambda r: r['month'], reverse=True)
+ forecasts = ensemble_forecasts(data['forecasts'])
  actuals = {r['month']: r for r in data['actuals']}
  record_months = {r["month"] for r in forecasts} | set(sorted(actuals)[-12:])
  headline = dict(requested_month=requested_month, refreshed=as_of,
-                 forecasts=[{k:r[k] for k in ('month','prediction','frozen_at','data_cutoff')}
-                            for r in forecasts], actuals=[actuals[m] for m in sorted(record_months & actuals.keys())])
+                 forecasts=forecasts, actuals=[actuals[m] for m in sorted(record_months & actuals.keys())])
  lines = ['# China producer price forecast', '']
  if forecasts:
   current = forecasts[0]
-  lines += [f"## {month_name(current['month'])} · {current['prediction']:+.2f}% month on month", '']
+  lines += [f"## {month_name(current['month'])} · {current['prediction']:+.2f}% month on month", '',
+            f"Model range **{current['low']:+.2f}% to {current['high']:+.2f}%**.", '']
  if not forecasts or forecasts[0]['month'] < requested_month:
   lines += [f"{month_name(requested_month)} forecast pending the 11–20 price window.", '']
  if live_url:
   lines += [f"[Open the live dashboard]({live_url})", '']
- lines += ['| Month | Forecast | Official PPI | Error (pp) |','|---|---:|---:|---:|']
+ lines += ['| Month | Median | Model range | Official PPI | Error (pp) |','|---|---:|---:|---:|---:|']
  for r in forecasts:
   a = actuals.get(r['month'])
   actual = f"{a['value']:+.2f}%" if a else 'Pending'
   error = f"{r['prediction']-a['value']:+.2f}" if a else '—'
-  lines.append(f"| {month_name(r['month'])} | {r['prediction']:+.2f}% | {actual} | {error} |")
- lines += ['', 'Full-panel product ridge uses the change in each product’s average price during days 11–20 versus the same days a month earlier.',
+  lines.append(f"| {month_name(r['month'])} | {r['prediction']:+.2f}% | {r['low']:+.2f}% to {r['high']:+.2f}% | {actual} | {error} |")
+ lines += ['', 'The headline is the median of sector-first regression, economic/ML hybrid and product ridge. These had the lowest mean absolute errors over 115 shared validation months. All three use the full product panel and compare days 11–20 with the same window a month earlier. The range spans their lowest and highest forecasts.',
            '', '[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)']
  for name in ('README.md','latest_nowcast.md','product_latest.md'):
   (root/'reports'/name).write_text('\n'.join(lines)+'\n')

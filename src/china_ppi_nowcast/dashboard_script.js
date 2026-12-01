@@ -8,7 +8,7 @@ let data = JSON.parse(el('data').textContent);
 function plot(forecasts,actuals) {
   const dates = [...new Set([...forecasts.keys(), ...actuals.keys()])].sort().slice(-8);
   const width = Math.max(300,el('chart').clientWidth), height=215, left=44, base=178;
-  const values = dates.flatMap(m=>[actuals.get(m)?.value,forecasts.get(m)?.prediction]).filter(Number.isFinite);
+  const values = dates.flatMap(m=>[actuals.get(m)?.value,forecasts.get(m)?.low,forecasts.get(m)?.high]).filter(Number.isFinite);
   const hi=Math.max(0.5,...values), lo=Math.min(-0.5,...values);
   const y=v=>base-(v-lo)/(hi-lo)*(base-16);
   const step=(width-left-6)/Math.max(1,dates.length), bar=Math.min(19,step*.35);
@@ -20,6 +20,11 @@ function plot(forecasts,actuals) {
       if(!Number.isFinite(v)) continue;
       svg+='<rect x="'+(x+offset)+'" y="'+Math.min(y(v),y(0))+'" width="'+bar+'" height="'+Math.max(1,Math.abs(y(v)-y(0)))+'" rx="2" fill="'+color+'"><title>'+month(m)+' '+(offset<0?'official ':'forecast ')+fmt(v)+'%</title></rect>';
     }
+    const r=forecasts.get(m);
+    if(r){
+      const center=x+1+bar/2, top=y(r.high), bottom=y(r.low);
+      svg+='<path d="M'+center+' '+top+'V'+bottom+' M'+(center-4)+' '+top+'h8 M'+(center-4)+' '+bottom+'h8" stroke="#122c38" stroke-width="2"/>';
+    }
     const label=month(m,true).split(' ')[0];
     svg+='<text x="'+x+'" y="201" text-anchor="middle" font-size="12" fill="#435b65">'+label+'</text>';
   });
@@ -28,8 +33,9 @@ function plot(forecasts,actuals) {
 function render(){
   const rows=data.forecasts, current=rows[0], released=data.actuals.at(-1);
   const actuals=new Map(data.actuals.map(r=>[r.month,r]));
-  el('period').textContent=current?month(current.month)+' forecast':'Latest forecast';
+  el('period').textContent=current?month(current.month)+' median forecast':'Latest forecast';
   el('forecast').textContent=current?fmt(current.prediction)+'%':'Pending';
+  el('range').textContent=current?'Model range '+fmt(current.low)+'% to '+fmt(current.high)+'%':'';
   el('status').textContent=current?.month===data.requested_month?'Based on prices for days 11–20.':month(data.requested_month)+' forecast awaits the 11–20 price release.';
   el('actualPeriod').textContent=released?month(released.month)+' official PPI':'Latest official release';
   el('actual').textContent=released?fmt(released.value)+'%':'Pending';
@@ -37,7 +43,7 @@ function render(){
   if(released)el('source').href=released.source_url;
   el('record').replaceChildren(...rows.map(r=>{
     const a=actuals.get(r.month),tr=document.createElement('tr');
-    for(const value of [month(r.month,true),fmt(r.prediction)+'%',a?fmt(a.value)+'%':'Pending',a?fmt(r.prediction-a.value):'—']){
+    for(const value of [month(r.month,true),fmt(r.prediction)+'%',fmt(r.low)+'% to '+fmt(r.high)+'%',a?fmt(a.value)+'%':'Pending',a?fmt(r.prediction-a.value):'—']){
       const td=document.createElement('td');td.textContent=value;tr.append(td);
     }
     return tr;
@@ -51,7 +57,7 @@ async function refresh(){
     const response=await fetch(source,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
     if(!response.ok)throw Error();
     const next=await response.json();
-    if(!Array.isArray(next.forecasts)||!Array.isArray(next.actuals)||!Number.isFinite(Date.parse(next.refreshed)))throw Error();
+    if(!Array.isArray(next.forecasts)||!next.forecasts.every(r=>Number.isFinite(r.low)&&Number.isFinite(r.high)&&r.low<=r.prediction&&r.prediction<=r.high)||!Array.isArray(next.actuals)||!Number.isFinite(Date.parse(next.refreshed)))throw Error();
     if(Date.parse(next.refreshed)>=Date.parse(data.refreshed))data=next;
     render();
   }catch{el('synced').textContent='Showing saved update · '+month(data.requested_month);}

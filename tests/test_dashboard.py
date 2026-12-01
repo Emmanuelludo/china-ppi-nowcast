@@ -2,9 +2,17 @@ import json
 import re
 import unittest
 from pathlib import Path
-from china_ppi_nowcast.dashboard import build_data, CORE
+from china_ppi_nowcast.dashboard import build_data, CORE, ensemble_forecasts
 
 class DashboardTests(unittest.TestCase):
+    def test_headline_requires_all_three_selected_models(self):
+        rows = [dict(month='2026-11', timing='twentieth', panel='union', model=model,
+                     prediction=value, frozen_at='2026-11-25T10:00:00Z', data_cutoff='2026-11-24T10:00:00Z')
+                for model, value in [('ridge', -.23), ('sector_first', -.16), ('economic_ml_hybrid', -.33)]]
+        self.assertEqual(ensemble_forecasts(rows[:2]), [])
+        forecast, = ensemble_forecasts(rows + [dict(rows[0], panel='stable', prediction=9)])
+        self.assertEqual((forecast['low'], forecast['prediction'], forecast['high']), (-.33, -.23, -.16))
+
     def setUp(self):
         self.root=Path(__file__).parents[1]
         bundle=self.root/'models/product-v3-6ebe4ddbf8e9c7bc'
