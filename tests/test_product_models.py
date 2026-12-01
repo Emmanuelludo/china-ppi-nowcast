@@ -97,6 +97,17 @@ class ProductTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unavailable source release'):
             feature_row(x,catalog,'2026-02','early','2026-02-20T00:00:00Z',impute_missing_first=True)
 
+    def test_prior_holiday_reconstruction_uses_only_available_boundary_prices(self):
+        x=self.x[self.x.observation_period.ne('2026-01:1-10')]
+        args=(x,self.c,'2026-02','early','2026-02-15T00:00:00Z')
+        values,meta=feature_row(*args,midpoint_first_windows=['2026-01'])
+        key='price__'+identity('商品0(规格A)','吨')
+        self.assertAlmostEqual(values[key],100*np.log(121/125))
+        self.assertEqual(set(meta['sources']),{'2025-12:21-end','2026-01:11-20','2026-02:1-10'})
+        self.assertEqual(meta['imputations']['2026-01:1-10']['matched_products'],49)
+        with self.assertRaisesRegex(ValueError,'unavailable source release'):
+            feature_row(*args,midpoint_first_windows=['2026-02'])
+
     def test_fold_local_preprocessing_and_order(self):
         X=pd.DataFrame({'a':[1.,2.,3.,4.,5.,6.],'future':[np.nan]*6,'partial':[np.nan,2.,3.,4.,5.,6.]})
         y=pd.Series([.1,.2,.3,.4,.5,.6])

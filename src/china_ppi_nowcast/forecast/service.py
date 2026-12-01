@@ -11,7 +11,8 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-from ..features import build_feature_vintage
+from ..features import build_feature_vintage, midpoint_first_windows
+from ..features.survey_alignment import AwaitingSourceRelease
 from ..modeling import predict_bundle
 from ..registry import append_forecasts
 from ..storage import atomic_write_csv, atomic_write_text
@@ -59,11 +60,8 @@ def create_forecast(
     if not observations_path.exists():
         raise FileNotFoundError("no processed NBS observations are available")
     observations = pd.read_csv(observations_path)
-    imputation_path = root / "config" / "holiday_imputation.json"
-    imputation_policy = json.loads(imputation_path.read_text()) if imputation_path.exists() else {}
-    allow_midpoint = target_month in imputation_policy.get("midpoint_first_windows", [])
     vintage = build_feature_vintage(
-        observations, target_month, as_of, carry_weight, impute_missing_first=allow_midpoint
+        observations, target_month, as_of, carry_weight, midpoint_first_windows=midpoint_first_windows(root)
     )
     variant_dir = bundle_dir / str(vintage.manifest["vintage"])
     if not (variant_dir / "manifest.json").exists():
@@ -80,6 +78,8 @@ def create_forecast(
         if (actuals.target_month.eq(target_month) & pd.to_datetime(actuals.published_at, utc=True).le(pd.Timestamp(as_of))).any():
             raise ValueError("target actual already public; prospective inference prohibited")
     predictions = predict_bundle(variant_dir, vintage.frame, require_validated=True)
+    if not predictions:
+        raise AwaitingSourceRelease("no comparable product changes for benchmark inference")
     now = datetime.now(timezone.utc).isoformat()
     rows: list[dict[str, object]] = []
     for prediction in predictions:
@@ -123,13 +123,15 @@ def _write_nowcast_report(root: Path, manifest: dict[str, object], rows: list[di
     from ..model_policy import is_active
     rows = [row for row in rows if is_active(row["model_key"])]
     estimates = np.asarray([float(row["estimate_mom_pct"]) for row in rows if row["model_key"] != "twentieth_to_twentieth_direct"])
+    windows = ", ".join(manifest.get("imputations", {}))
+    adjustment = f"midpoint reconstruction for {windows}" if windows else "none"
     lines = [
         "# Survey-aligned benchmark forecasts",
         "",
         f"- Target month: **{manifest['target_month']}**",
         f"- Frozen cutoff: **{manifest['as_of']}**",
         f"- Information set: **{manifest['vintage']}**",
-        f"- First-window imputation: **{'midpoint reconstructed from observed boundaries (not an early-vintage result)' if manifest.get('imputations') else 'none'}**",
+        f"- First-window imputation: **{adjustment}**",
         f"- Comparable products: **{manifest['n_products']}**",
         f"- Model median: **{np.median(estimates):+.3f}% MoM**",
         f"- Model range: **{estimates.min():+.3f}% to {estimates.max():+.3f}% MoM**",
@@ -151,4 +153,4 @@ def _write_nowcast_report(root: Path, manifest: dict[str, object], rows: list[di
             "",
         ]
     )
-    atomic_write_text(root / "reports" / "latest_nowcast.md", "\n".join(lines))
+    atomic_write_text(root / "reports" / "survey_benchmarks.md", "\n".join(lines))

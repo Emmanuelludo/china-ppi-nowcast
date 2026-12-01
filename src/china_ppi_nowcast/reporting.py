@@ -1,6 +1,5 @@
 """English presentation of immutable forecasts. No feature or model transformations."""
 import argparse
-import csv
 import json
 from pathlib import Path
 from .model_policy import is_active
@@ -70,7 +69,9 @@ def write_product_reports(root,manifest,catalog,month,as_of,outputs,pending):
            '', '## Product-price models', '',
            'All values are predicted official PPI MoM percentages. A dash means that model/timing combination has no saved output.', '']
     if imputations:
-        intro += ['**Holiday-imputed scenario:** the cancelled first ten-day window is estimated separately for each product as the midpoint of the prior 21–end and current 11–20 observed price levels. This estimate uses information released on the later date; the early-labelled model variants are NOT genuine early-month vintages.', '']
+        for window, detail in sorted(imputations.items()):
+            intro += [f"**Holiday adjustment for {window}.** Each matched product uses the midpoint of its observed {detail['left']} and {detail['right']} prices. " +
+                      ("Early-labelled scenarios require the later release." if window.startswith(month + ':') else "The adjustment applies to the comparison month."), '']
     lines=intro+matrix_table(outputs)
     lines+=['','## Stable-product sensitivity','','These models use only series with complete coverage in their training sample.','']+matrix_table(outputs,'stable')
     lines+=['','## Direct market-price tracker','',
@@ -91,7 +92,7 @@ def write_product_reports(root,manifest,catalog,month,as_of,outputs,pending):
     for key,items in sorted(sources.items()):
         for item in items:lines.append(f"| {key.replace(':',' / ')} | {item['published_at']} | [NBS release]({item['source_url']}) |")
     lines+=['','## Forecast archive','','[Immutable forecasts and input rows](../data/product/vintages/) · [Saved model objects](../models/)']
-    write(root,'reports/product_latest.md',lines)
+    write(root,'reports/model_comparisons.md',lines)
     attribution=['# What drives the forecasts?', '',f'Target month: **{month}**.', '',
         '[Back to latest forecasts](README.md) · [Product definitions](../docs/PRODUCTS.md)', '',
         'SHAP values are model attributions in percentage points, not causal economic contributions. Baseline plus all product attributions equals the model forecast. Correlated products can share attribution differently across models.']
@@ -111,30 +112,6 @@ def write_product_reports(root,manifest,catalog,month,as_of,outputs,pending):
             attribution.append(f'| {group_name(group)} | {value:+.4f} |')
         attribution+=['',f"[Full attribution record](../data/product/vintages/{month}/{r['forecast_id'][:20]}/shap.json)"]
     write(root,'reports/attributions.md',attribution)
-    overview=intro+matrix_table(outputs)+['','## Survey-aligned benchmarks','',
-        'These use the carry-weighted survey-date feature specification. Their estimates are separate from the product-price models above.','',
-        '| Model | Timing | PPI MoM | Frozen at |','|---|---|---:|---|']
-    registry=root/'data/registry/forecasts.csv'
-    if registry.exists():
-        rows=list(csv.DictReader(registry.open()))
-        active=Path(json.loads((root/'config/pipeline.json').read_text())['model_bundle']).name
-        selected={}
-        for r in sorted(rows,key=lambda r:r['as_of']):
-            if r['target_month']==month and r['model_version'].startswith(active) and r['model_key']!='twentieth_to_twentieth_direct' and is_active(r['model_key']):
-                selected[r['model_key']]=r
-        for r in selected.values():overview.append(f"| {model_name(r['model_key'])} | {r['vintage'].capitalize()} | {float(r['estimate_mom_pct']):+.3f}% | {r['as_of']} |")
-    overview+=['','## Explore the results','',
-        '| Report | Contents |','|---|---|',
-        '| [All product forecasts](product_latest.md) | Main models, stable-panel sensitivity, direct tracker and exact source releases |',
-        '| [Forecast explanations](attributions.md) | English product and sector SHAP tables |',
-        '| [Historical model comparison](product_candidates.md) | Rolling out-of-sample MAE, RMSE and bias |',
-        '| [Performance over time](product_performance.md) | Prospective results and 6/12/24-month historical summaries |',
-        '| [Survey-aligned benchmarks](latest_nowcast.md) | Benchmark estimates and model dispersion |',
-        '| [Pipeline status](latest.md) | Data and model readiness |',
-        '| [August 2026 forecast archive](august_2026_frozen.md) | Frozen historical forecast record |',
-        '', 'No weighted ensemble has been adopted. Differences between models are not a calibrated confidence interval.',
-        '', 'Advanced diagnostics: [source coverage audit](history_search.json), [benchmark validation](backfill_evaluation.md), [in-sample backcast](historical_backcast_2025_2026.md). The backcast is not forecast-accuracy evidence.']
-    write(root,'reports/README.md',overview)
     write_product_glossary(root,catalog)
     from .dashboard import write_dashboard
     write_dashboard(root,manifest,month,as_of)

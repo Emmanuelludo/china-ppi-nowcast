@@ -94,6 +94,15 @@ class FeatureTests(unittest.TestCase):
         self.assertIn(('2026-08','11-20'),source_windows)
         self.assertNotIn(('2026-08','1-10'),source_windows)
 
+    def test_prior_holiday_reconstruction_preserves_observed_target(self):
+        rows = [r for r in self.base_rows() if r['release_id'] != '2026-07:1-10']
+        vintage = build_feature_vintage(pd.DataFrame(rows), '2026-08',
+            '2026-08-15T00:00:00Z', midpoint_first_windows=['2026-07'])
+        self.assertAlmostEqual(vintage.product_changes.iloc[0].survey_aligned_change_pct, 10.0)
+        self.assertEqual(vintage.manifest['n_products'], 1)
+        self.assertEqual(set(vintage.manifest['imputations']), {'2026-07:1-10'})
+        self.assertEqual(vintage.manifest['vintage'], 'early')
+
     def test_publication_basis_is_explicitly_pseudo_real_time(self) -> None:
         rows = self.base_rows()[:6]
         for item in rows:

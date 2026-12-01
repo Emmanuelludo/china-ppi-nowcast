@@ -1,63 +1,17 @@
-# China PPI dashboard
+# China producer price forecast
 
-**[Open the live PPI dashboard](https://china-ppi-nowcast-live.clumsy-cyclic-aqua.chatgpt.site)** — model forecasts, accuracy and source dates.
+## November 2026 · -0.23% month on month
 
-[Project home](../README.md) · [Model details](../docs/METHODOLOGY.md) · [English product glossary](../docs/PRODUCTS.md)
+December 2026 forecast pending the 11–20 price window.
 
-## Current update: November 2026
+[Open the live dashboard](https://china-ppi-nowcast-live.clumsy-cyclic-aqua.chatgpt.site)
 
-Current-month forecasts are available below.
+| Month | Forecast | Official PPI | Error (pp) |
+|---|---:|---:|---:|
+| November 2026 | -0.23% | Pending | — |
+| October 2026 | +0.27% | +0.70% | -0.43 |
+| September 2026 | +0.98% | +1.20% | -0.22 |
 
-Report refreshed: 2026-11-30. Saved forecast timestamps are preserved.
+Full-panel product ridge uses the change in each product’s average price during days 11–20 versus the same days a month earlier.
 
-## Latest available forecasts: November 2026
-
-**20th-to-20th · 5 product-price estimators · Median -0.233% MoM**
-
-0 of 5 displayed models project an increase; 5 project a decline. The estimates span **-0.396% to -0.155%**. The median describes this model group; it is not a selected ensemble or a confidence interval.
-
-![Forecast comparison](forecast_comparison.svg)
-
-**How to read this:** +0.7% means prices are projected to be 0.7% higher than the previous month. These forecasts concern headline PPI month-on-month change, not year-on-year inflation.
-
-**Price dates:** Current month 11–20 average prices compared with the previous month’s 11–20 averages. These are period averages, not point prices observed exactly on the 20th.
-
-## Robustness check
-
-Ridge changes by **0.131 percentage points** between the all-product and stable-product 20th-to-20th panels. This measures sensitivity to product coverage; read it alongside rolling forecast errors. Several live product changes exceed their fitted historical ranges.
-
-[Read the forecast sense check, recent errors and all retained model estimates](forecast_quality.md)
-
-Booster agreement is narrower than historical forecast errors; it is not a prediction interval. Sector-first and hybrid comparisons remain visible in the quality report.
-
-## Adaptive monitoring
-
-**28 model specifications monitored · 0 active challenger trials · 0 queued refits.** Four released outcomes trigger monitoring; six future matched outcomes determine a provisional promotion.
-
-[Open monitoring, diagnostics and champion–challenger decisions](adaptive.md)
-
-## What each model does
-
-| Active product model | Mechanism |
-|---|---|
-| XGBoost | Shallow boosted trees learn nonlinear relationships between individual product-price changes and headline PPI. |
-| CatBoost | Regularized boosted trees provide an independent nonlinear estimate and handle structural missing prices. |
-| LightGBM | A strongly constrained tree booster tests an alternative way of learning product-price interactions. |
-| HistGradientBoosting | Histogram-based gradient boosting provides a simpler tree-booster benchmark with native missing-value handling. |
-| Product ridge | Regularized linear regression uses observed-value scaling, fold-local product eligibility and chronological tuning. Sparse missing inputs map to the observed training mean. |
-
-## Other retained comparisons
-
-Random forest, sector-first regression and the economic / ML hybrid remain available in the detailed view. Stable-product panels test basket sensitivity. The direct market-price tracker is shown separately as an uncalibrated price index. Category-factor models are retired.
-
-## Explore
-
-- **[Live dashboard](https://china-ppi-nowcast-live.clumsy-cyclic-aqua.chatgpt.site)** — loads the latest frozen forecasts directly from this repository.
-- [All current model estimates and release availability](product_latest.md)
-- [Product and sector attributions in English](attributions.md)
-- [Ridge revision: specifications, validation and August comparison](ridge_revision.md)
-- [Historical accuracy](product_candidates.md) · [Prospective performance](product_performance.md)
-- [Source and pipeline status](latest.md)
-- [Frozen August forecast archive](august_2026_frozen.md)
-
-Historical accuracy is pseudo-real-time. Keep accumulating prospective outcomes before ranking models. Product attributions explain the model output, not causal economic contributions.
+[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)

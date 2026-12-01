@@ -1,0 +1,55 @@
+{
+  "forecast_id": "10eb8443cf321ee0dc3dbbc824cd05baeabea05774b4b832c1b7179cc2af203f",
+  "target_month": "2026-11",
+  "as_of": "2026-12-01T02:53:19.012030+08:00",
+  "variant": "early",
+  "model": "histgb",
+  "panel": "union",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "feature_version": "product-log-v3",
+  "feature_hash": "16979fe699ede7805d9e3973ac5f3f307411cb75a15aa5c9f7c4f6010e0ee804",
+  "basket_versions": [
+    "basket_b9b653963c9d"
+  ],
+  "prediction_mom": 0.11282103434070109,
+  "implied_yoy": null,
+  "implied_yoy_status": "requires verified official index path",
+  "data_cutoff": "2026-11-14 01:30:00+00:00",
+  "hyperparameters": {
+    "categorical_features": "from_dtype",
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 5.0,
+    "learning_rate": 0.04,
+    "loss": "squared_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 150,
+    "max_leaf_nodes": 4,
+    "min_samples_leaf": 8,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 20260916,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "training_end": "2026-08",
+  "git_commit": "96f3ac6c46851609a2c7f2cfefcbff1a294dd8f9",
+  "status": "frozen_pre_release_imputed_candidate",
+  "imputations": {
+    "2026-10:1-10": {
+      "method": "arithmetic_midpoint_absolute_price",
+      "left": "2026-09:21-end",
+      "right": "2026-10:11-20",
+      "matched_products": 50,
+      "unmatched_products": 50,
+      "note": "Scenario reconstruction, not an observed NBS 1-10 release; requires right-bound release."
+    }
+  },
+  "unseen_training_features": []
+}
