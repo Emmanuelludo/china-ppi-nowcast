@@ -7,9 +7,19 @@
 | `model_bundle_present` | `True` |
 | `model_bundle_validated` | `True` |
 | `production_inference` | `enabled` |
-| `forecasts_added` | `7` |
-| `vintage` | `final` |
-| `feature_hash` | `e099944f7f133122d2b9fa39a72425cc59deaa2f0633ad15ac3a3da60b286b7e` |
+| `ingest_discovered` | `13` |
+| `ingest_pending` | `13` |
+| `ingest_snapshots` | `0` |
+| `ingest_observations` | `0` |
+| `ingest_actuals` | `0` |
+| `ingest_failed` | `0` |
+| `ingest_errors` | `[]` |
+| `ingest_warnings` | `[]` |
+| `target_month` | `2026-12` |
+| `forecast_status` | `blocked` |
+| `forecast_reason` | `target month lacks prior 21-end carry and current 1-10 release` |
+| `evaluated_forecasts` | `45` |
+| `evaluated_target_months` | `3` |
 
 Frozen August 2026 forecasts remain historical imports. Current inference is
 permitted only from a validated model bundle.
