@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const source = 'https://raw.githubusercontent.com/Emmanuelludo/china-ppi-nowcast/main/reports/headline.json';
+const source = 'https://api.github.com/repos/Emmanuelludo/china-ppi-nowcast/contents/reports/headline.json?ref=main';
 const month = (m, short=false) => new Date(m+'-15T12:00:00Z').toLocaleDateString('en-GB',{month:short?'short':'long',year:'numeric',timeZone:'UTC'});
 const fmt = v => (v>0?'+':'')+v.toFixed(2);
 let data = JSON.parse(el('data').textContent);
@@ -48,7 +48,7 @@ function render(){
 async function refresh(){
   el('refresh').disabled=true;
   try{
-    const response=await fetch(source,{cache:'no-store'});
+    const response=await fetch(source,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
     if(!response.ok)throw Error();
     const next=await response.json();
     if(!Array.isArray(next.forecasts)||!Array.isArray(next.actuals)||!Number.isFinite(Date.parse(next.refreshed)))throw Error();
