@@ -1,0 +1,48 @@
+name: Publish forecast to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - reports/dashboard.html
+      - .github/workflows/publish-pages.yml
+  workflow_run:
+    workflows: ["China PPI prospective nowcast"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: forecast-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: forecast
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Publish latest dashboard snapshot
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ../forecast/reports/dashboard.html index.html
+          if ! git diff --quiet -- index.html; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Refresh public forecast dashboard"
+            git push origin HEAD:gh-pages
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

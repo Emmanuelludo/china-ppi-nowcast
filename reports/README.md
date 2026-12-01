@@ -6,7 +6,7 @@ Model range **-0.33% to -0.16%**.
 
 December 2026 forecast pending the 11–20 price window.
 
-[Open the live dashboard](https://china-ppi-nowcast-live.clumsy-cyclic-aqua.chatgpt.site)
+[Open the live dashboard](https://emmanuelludo.github.io/china-ppi-nowcast/)
 
 | Month | Median | Model range | Official PPI | Error (pp) |
 |---|---:|---:|---:|---:|
