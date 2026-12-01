@@ -3,7 +3,6 @@ import argparse
 import csv
 import json
 from datetime import datetime
-from html import escape
 from pathlib import Path
 from .model_policy import is_active
 from .reporting import model_name, product_name, group_name, TIMINGS
@@ -73,21 +72,6 @@ def build_data(root,manifest,requested_month,as_of):
   current_available=any(r['month']==requested_month for r in result),timings=TIMINGS,timing_help=TIMING_HELP,forecasts=result,
   actuals=sorted(actuals,key=lambda a:(a['month'],a['published_at'])),schema_version=1)
 
-def svg_chart(rows,title):
- width=960; height=100+len(rows)*60;left=230;right=800
- values=[r['prediction'] for r in rows];lo=min([0]+values)-.1;hi=max([0]+values)+.15
- def x(v):return left+(v-lo)/(hi-lo)*(right-left)
- zero=x(0)
- out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">',
- '<rect width="100%" height="100%" rx="16" fill="#f5f7fb"/>',f'<text x="28" y="35" font-family="sans-serif" font-size="20" fill="#162b46">{escape(title)}</text>',
- f'<line x1="{zero}" x2="{zero}" y1="55" y2="{height-35}" stroke="#8796a9"/>']
- for i,r in enumerate(rows):
-  y=70+i*60;v=r['prediction'];a=min(x(v),zero);w=abs(x(v)-zero)
-  out += [f'<text x="28" y="{y+20}" font-family="sans-serif" font-size="17" fill="#162b46">{escape(r["label"])}</text>',
-   f'<rect x="{a:.2f}" y="{y}" width="{w:.2f}" height="29" rx="4" fill="{"#176b87" if v>=0 else "#a84450"}"/>',
-   f'<text x="825" y="{y+20}" font-family="sans-serif" font-size="17" fill="#162b46">{v:+.3f}%</text>']
- out.append('</svg>');return '\n'.join(out)
-
 def write_dashboard(root,manifest,requested_month,as_of):
  root=Path(root);data=build_data(root,manifest,requested_month,as_of)
  dashboard_config=root/'config/dashboard.json'
@@ -99,54 +83,37 @@ def write_dashboard(root,manifest,requested_month,as_of):
  state_path=root/'data/adaptive/state.json'
  state=json.loads(state_path.read_text()) if state_path.exists() else None
  data['adaptive']=dict(monitored_models=len(state['champions']),active_trials=sum(c['status']=='testing' for c in state['cycles'].values()),queued_refits=sum(c['status']=='requested' for c in state['cycles'].values())) if state else None
- latest=data['latest_month'];selected=[r for r in data['forecasts'] if r['month']==latest and r['timing']=='twentieth' and r['panel']=='union' and r['model'] in CORE]
- selected.sort(key=lambda r:CORE.index(r['model']))
- if not selected:
-  selected=[r for r in data['forecasts'] if r['month']==latest and r['panel']=='union' and r['model'] in CORE]
-  if selected:
-   timing=selected[-1]['timing'];selected=[r for r in selected if r['timing']==timing]
- else:timing='twentieth'
- title=f"{month_name(latest)} · {TIMINGS[timing]} · PPI MoM" if selected else 'Awaiting price data'
- (root/'reports/forecast_comparison.svg').write_text(svg_chart(selected,title))
- lines=['# China PPI dashboard','', '[Project home](../README.md) · [Model details](../docs/METHODOLOGY.md) · [English product glossary](../docs/PRODUCTS.md)', '',
-  f"## Current update: {data['requested_label']}",'',
-  'Current-month forecasts are available below.' if data['current_available'] else '⏳ **Awaiting the current month’s price releases. No current-month projection has been generated.**', '',
-  f"Report refreshed: {as_of.split('T')[0]}. Saved forecast timestamps are preserved.",'']
- if live_url:lines[2:2]=[f'**[Open the live PPI dashboard]({live_url})** — model forecasts, accuracy and source dates.','']
- adjustments={k:v for r in data['forecasts'] if r['month']==latest for k,v in r.get('imputations',{}).items()}
- for window,detail in sorted(adjustments.items()):
-  lines += [f"**Holiday adjustment for {window}.** Affected timings use the per-product midpoint of {detail['left']} and {detail['right']}. The 20th-to-20th estimates use observed prices.",'']
- if selected:
-  values=sorted(r['prediction'] for r in selected);n=len(values);median=(values[(n-1)//2]+values[n//2])/2
-  lines += [f"## Latest available forecasts: {month_name(latest)}",'',
-   f"**{TIMINGS[timing]} · {n} product-price estimators · Median {median:+.3f}% MoM**",'',
-   f"{sum(v>0 for v in values)} of {n} displayed models project an increase; {sum(v<0 for v in values)} project a decline. The estimates span **{min(values):+.3f}% to {max(values):+.3f}%**. The median describes this model group; it is not a selected ensemble or a confidence interval.",'',
-   '![Forecast comparison](forecast_comparison.svg)','',
-   '**How to read this:** +0.7% means prices are projected to be 0.7% higher than the previous month. These forecasts concern headline PPI month-on-month change, not year-on-year inflation.','',
-   f'**Price dates:** {TIMING_HELP[timing]}','']
- if quality['ridge_panel_gap_pp'] is not None:
-  lines += ['## Robustness check','',f"Ridge changes by **{quality['ridge_panel_gap_pp']:.3f} percentage points** between the all-product and stable-product 20th-to-20th panels. This measures sensitivity to product coverage; read it alongside rolling forecast errors. Several live product changes exceed their fitted historical ranges.",'', '[Read the forecast sense check, recent errors and all retained model estimates](forecast_quality.md)', '', 'Booster agreement is narrower than historical forecast errors; it is not a prediction interval. Sector-first and hybrid comparisons remain visible in the quality report.','']
- if data['adaptive']:
-  a=data['adaptive']
-  lines += ['## Adaptive monitoring','',f"**{a['monitored_models']} model specifications monitored · {a['active_trials']} active challenger trials · {a['queued_refits']} queued refits.** Four released outcomes trigger monitoring; six future matched outcomes determine a provisional promotion.",'', '[Open monitoring, diagnostics and champion–challenger decisions](adaptive.md)','']
- lines += ['## What each model does','', '| Active product model | Mechanism |','|---|---|']
- for m in CORE:lines.append(f'| {model_name(m)} | {EXPLANATIONS[m]} |')
- lines += ['','## Other retained comparisons','',
-  'Random forest, sector-first regression and the economic / ML hybrid remain available in the detailed view. Stable-product panels test basket sensitivity. The direct market-price tracker is shown separately as an uncalibrated price index. Category-factor models are retired.','',
-  '## Explore','',
-  f'- **[Live dashboard]({live_url})** — loads the latest frozen forecasts directly from this repository.' if live_url else '- Live dashboard: see the project home for the deployed address.',
-  '- [All current model estimates and release availability](product_latest.md)',
-  '- [Product and sector attributions in English](attributions.md)',
-  '- [Ridge revision: specifications, validation and August comparison](ridge_revision.md)',
-  '- [Historical accuracy](product_candidates.md) · [Prospective performance](product_performance.md)',
-  '- [Source and pipeline status](latest.md)',
-  '- [Frozen August forecast archive](august_2026_frozen.md)','',
-  'Historical accuracy is pseudo-real-time. Keep accumulating prospective outcomes before ranking models. Product attributions explain the model output, not causal economic contributions.']
- (root/'reports/README.md').write_text('\n'.join(lines)+'\n')
+ forecasts = sorted((r for r in data['forecasts'] if
+                     (r['model'], r['panel'], r['timing']) == ('ridge', 'union', 'twentieth')),
+                    key=lambda r: r['month'], reverse=True)
+ actuals = {r['month']: r for r in data['actuals']}
+ record_months = {r["month"] for r in forecasts} | set(sorted(actuals)[-12:])
+ headline = dict(requested_month=requested_month, refreshed=as_of,
+                 forecasts=[{k:r[k] for k in ('month','prediction','frozen_at','data_cutoff')}
+                            for r in forecasts], actuals=[actuals[m] for m in sorted(record_months & actuals.keys())])
+ lines = ['# China producer price forecast', '']
+ if forecasts:
+  current = forecasts[0]
+  lines += [f"## {month_name(current['month'])} · {current['prediction']:+.2f}% month on month", '']
+ if not forecasts or forecasts[0]['month'] < requested_month:
+  lines += [f"{month_name(requested_month)} forecast pending the 11–20 price window.", '']
+ if live_url:
+  lines += [f"[Open the live dashboard]({live_url})", '']
+ lines += ['| Month | Forecast | Official PPI | Error (pp) |','|---|---:|---:|---:|']
+ for r in forecasts:
+  a = actuals.get(r['month'])
+  actual = f"{a['value']:+.2f}%" if a else 'Pending'
+  error = f"{r['prediction']-a['value']:+.2f}" if a else '—'
+  lines.append(f"| {month_name(r['month'])} | {r['prediction']:+.2f}% | {actual} | {error} |")
+ lines += ['', 'Full-panel product ridge uses the change in each product’s average price during days 11–20 versus the same days a month earlier.',
+           '', '[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)']
+ for name in ('README.md','latest_nowcast.md','product_latest.md'):
+  (root/'reports'/name).write_text('\n'.join(lines)+'\n')
  template=Path(__file__).with_name('dashboard_template.html').read_text()
- payload=json.dumps(data,ensure_ascii=True,allow_nan=False).replace('<','\\u003c')
- (root/'reports/dashboard_data.json').write_text(json.dumps(data,ensure_ascii=True,allow_nan=False,indent=2)+'\n')
  script=Path(__file__).with_name('dashboard_script.js').read_text()
+ payload=json.dumps(headline, ensure_ascii=True, allow_nan=False).replace('<','\\u003c')
+ (root/'reports/headline.json').write_text(payload+'\n')
+ (root/'reports/dashboard_data.json').write_text(json.dumps(data,ensure_ascii=True,allow_nan=False,indent=2)+'\n')
  (root/'reports/dashboard.html').write_text(template.replace('__DASHBOARD_DATA__',payload).replace('__DASHBOARD_SCRIPT__',script))
  return data
 

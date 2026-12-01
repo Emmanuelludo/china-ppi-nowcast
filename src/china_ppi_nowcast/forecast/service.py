@@ -153,4 +153,4 @@ def _write_nowcast_report(root: Path, manifest: dict[str, object], rows: list[di
             "",
         ]
     )
-    atomic_write_text(root / "reports" / "latest_nowcast.md", "\n".join(lines))
+    atomic_write_text(root / "reports" / "survey_benchmarks.md", "\n".join(lines))

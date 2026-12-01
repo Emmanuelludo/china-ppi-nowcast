@@ -1,24 +1,17 @@
-# Survey-aligned benchmark forecasts
+# China producer price forecast
 
-- Target month: **2026-11**
-- Frozen cutoff: **2026-12-01T02:53:17.883640+08:00**
-- Information set: **final**
-- First-window imputation: **midpoint reconstruction for 2026-10:1-10**
-- Comparable products: **50**
-- Model median: **-0.251% MoM**
-- Model range: **-0.309% to -0.189% MoM**
+## November 2026 · -0.23% month on month
 
-| Model | Estimate (% MoM) |
-|---|---:|
-| Gradient boosting | -0.274 |
-| Economic + ML hybrid | -0.253 |
-| Product-level ridge | -0.250 |
-| Sector-first aggregation | -0.309 |
-| Random forest | -0.189 |
-| 20th-to-20th direct trimmed index | -2.591 |
-| 20th-to-20th product ridge | -0.232 |
+December 2026 forecast pending the 11–20 price window.
 
-The cross-model range is descriptive dispersion, not a calibrated prediction interval.
-The direct 20th-to-20th index is an uncalibrated circulation-price proxy and is excluded from the model median/range.
-Both 20th-to-20th benchmarks require the current and prior months’ 11–20 releases; unavailable early in the month.
-No permanent model winner is selected from this backfill.
+[Open the live dashboard](https://china-ppi-nowcast-live.clumsy-cyclic-aqua.chatgpt.site)
+
+| Month | Forecast | Official PPI | Error (pp) |
+|---|---:|---:|---:|
+| November 2026 | -0.23% | Pending | — |
+| October 2026 | +0.27% | +0.70% | -0.43 |
+| September 2026 | +0.98% | +1.20% | -0.22 |
+
+Full-panel product ridge uses the change in each product’s average price during days 11–20 versus the same days a month earlier.
+
+[Model comparisons](model_comparisons.md) · [Survey benchmarks](survey_benchmarks.md) · [Historical accuracy](product_candidates.md)
