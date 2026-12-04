@@ -1,6 +1,6 @@
 {
   "forecast_month": "2026-11",
-  "checked_as_of": "2026-12-03T09:00:42.740480+08:00",
+  "checked_as_of": "2026-12-04T11:32:59.272620+08:00",
   "models": [
     {
       "model": "economic_ml_hybrid",
