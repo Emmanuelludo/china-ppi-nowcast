@@ -2,7 +2,7 @@
 
 **Target: 2026-12 · Headline PPI month-on-month change**
 
-Report refreshed: 2026-12-05T19:06:49.757949+08:00. Forecast timestamps remain fixed when inputs are unchanged.
+Report refreshed: 2026-12-06T18:47:28.974656+08:00. Forecast timestamps remain fixed when inputs are unchanged.
 
 Current-month price windows incorporated: **None yet**.
 
