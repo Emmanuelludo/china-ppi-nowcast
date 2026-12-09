@@ -1,0 +1,18 @@
+{
+  "forecast_id": "9c5bc3d790821ef92b205d62337885f2b6b06fe0d6ccdd85908e143696e92a04",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "target_month": "2026-11",
+  "as_of": "2026-11-24T20:52:52.880754+08:00",
+  "variant": "twentieth",
+  "model": "ridge",
+  "panel": "union",
+  "prediction": -0.23337095837450275,
+  "actual": -0.3,
+  "error": 0.06662904162549724,
+  "absolute_error": 0.06662904162549724,
+  "squared_error": 0.0044394291879322435,
+  "actual_published_at": "2026-12-09T09:30:00+08:00",
+  "actual_source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+  "actual_sha": "e2288949b5ca15bfe8fa2543af0c55201007048a58eda143fd1d7800725f6296",
+  "realtime_status": "prospective"
+}

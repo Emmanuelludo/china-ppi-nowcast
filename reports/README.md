@@ -10,7 +10,7 @@ December 2026 forecast pending the 11–20 price window.
 
 | Month | Median | Model range | Official PPI | Error (pp) |
 |---|---:|---:|---:|---:|
-| November 2026 | -0.23% | -0.33% to -0.16% | Pending | — |
+| November 2026 | -0.23% | -0.33% to -0.16% | -0.30% | +0.07 |
 | October 2026 | +0.27% | +0.15% to +0.35% | +0.70% | -0.43 |
 | September 2026 | +0.98% | +0.94% to +1.26% | +1.20% | -0.22 |
 

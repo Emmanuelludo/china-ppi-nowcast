@@ -1,0 +1,18 @@
+{
+  "forecast_id": "8039e9f31d42c953f2ce41d032098f3f273b67c9bfbc0540494d5876773cb9f4",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "target_month": "2026-11",
+  "as_of": "2026-11-24T20:52:52.880754+08:00",
+  "variant": "twentieth",
+  "model": "economic_ml_hybrid",
+  "panel": "union",
+  "prediction": -0.33275514413467744,
+  "actual": -0.3,
+  "error": -0.03275514413467745,
+  "absolute_error": 0.03275514413467745,
+  "squared_error": 0.0010728994672834944,
+  "actual_published_at": "2026-12-09T09:30:00+08:00",
+  "actual_source": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+  "actual_sha": "e2288949b5ca15bfe8fa2543af0c55201007048a58eda143fd1d7800725f6296",
+  "realtime_status": "prospective"
+}
