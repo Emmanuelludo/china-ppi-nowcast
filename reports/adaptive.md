@@ -1,6 +1,6 @@
 # Adaptive model monitoring
 
-Updated: 2026-12-09T23:24:01.426227+08:00. Monitoring started: 2026-10-07T05:03:46.644079+08:00.
+Updated: 2026-12-11T01:13:15.889667+08:00. Monitoring started: 2026-10-07T05:03:46.644079+08:00.
 
 Four newly released monthly outcomes form the default monitoring window. Triggered models receive independently fitted challengers. Each frozen champion/challenger pair uses identical source snapshots, and six future matched monthly outcomes determine a provisional promotion. No historical forecast is rewritten.
 
