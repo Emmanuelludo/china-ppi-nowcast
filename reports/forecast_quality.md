@@ -1,6 +1,6 @@
 # Forecast sense check
 
-Latest saved target: **2026-11**. Checked: 2026-12-13.
+Latest saved target: **2026-11**. Checked: 2026-12-14.
 
 Checks use frozen inputs and model artifacts. No forecasts or fitted models are changed. Current-month forecasts remain pending until their required price windows are available.
 
