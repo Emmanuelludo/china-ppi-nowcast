@@ -1,9 +1,13 @@
 {
   "requested_month": "2026-12",
   "requested_label": "December 2026",
-  "refreshed": "2026-12-14T00:34:32.352481+08:00",
-  "latest_month": "2026-11",
+  "refreshed": "2026-12-15T01:56:46.557066+08:00",
+  "latest_month": "2026-12",
   "months": [
+    {
+      "value": "2026-12",
+      "label": "December 2026"
+    },
     {
       "value": "2026-11",
       "label": "November 2026"
@@ -17,7 +21,7 @@
       "label": "September 2026"
     }
   ],
-  "current_available": false,
+  "current_available": true,
   "timings": {
     "twentieth": "20th-to-20th",
     "final": "Two-survey period",
@@ -9114,6 +9118,1054 @@
       "training_start": "2014-02",
       "training_end": "2026-08",
       "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early",
+      "panel": "union",
+      "model": "histgb",
+      "label": "HistGradientBoosting",
+      "prediction": -0.3183814167406403,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Histogram-based gradient boosting provides a simpler tree-booster benchmark with native missing-value handling.",
+      "products": [
+        {
+          "label": "PVC (SG5)",
+          "value": 0.11332764719271067
+        },
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.10618249453897798
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.0708004989867889
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.06710481026024064
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.05008515267936237
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.04671778806940721
+        }
+      ],
+      "groups": [
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.17221355672482053
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.07924165826355793
+        },
+        {
+          "label": "Chemicals",
+          "value": -0.07221798494337593
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.048696574115631254
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.045424253313156714
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.041124168904525936
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.028195387255726942
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.018893735601739868
+        },
+        {
+          "label": "Building materials",
+          "value": 0.010813554758520819
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0007182188724643905
+        }
+      ],
+      "metrics": {
+        "n": 119,
+        "mae": 0.3408795876862391,
+        "rmse": 0.44889700512440694,
+        "median_absolute_error": 0.2771269879003364,
+        "bias": -0.0973408879192289,
+        "maximum_absolute_error": 1.7289349337505722,
+        "directional_accuracy": 0.680672268907563
+      },
+      "forecast_id": "6904d828c9d95cfa7a3aa5437eeafb39d791c6ee183f4c613cd8b1a90f1f6a2d",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early_carry",
+      "panel": "union",
+      "model": "histgb",
+      "label": "HistGradientBoosting",
+      "prediction": -0.1917284376805848,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Histogram-based gradient boosting provides a simpler tree-booster benchmark with native missing-value handling.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.1053166162739221
+        },
+        {
+          "label": "Standard blended coal (4500 kcal/kg)",
+          "value": 0.06449594730644512
+        },
+        {
+          "label": "Datong blended coal (5800 kcal/kg)",
+          "value": 0.05958315624018096
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.05183426994024297
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": 0.04065344683475246
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.03932536945266563
+        }
+      ],
+      "groups": [
+        {
+          "label": "Chemicals",
+          "value": -0.15688526351255636
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.11950611990344065
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.08984747427740895
+        },
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.06824425442447468
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.05362899768166571
+        },
+        {
+          "label": "Forest products",
+          "value": 0.025744225517729168
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.014976104609130722
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.012767105786024456
+        },
+        {
+          "label": "Building materials",
+          "value": 0.00961468408511789
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.008224920288697046
+        }
+      ],
+      "metrics": {
+        "n": 116,
+        "mae": 0.34822204797637657,
+        "rmse": 0.4488173481355114,
+        "median_absolute_error": 0.28825768900744053,
+        "bias": -0.09828824386376657,
+        "maximum_absolute_error": 1.5559234618534679,
+        "directional_accuracy": 0.6896551724137931
+      },
+      "forecast_id": "8a28e1429f125e405b885f959924306c8cc35c9081f5a58940d1f37ce8d5fecd",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ],
+        "2026-11:21-end": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+            "content_sha256": "da11c40f1d612ccff7b65e84f258740e9d5dcc65cbe315e5578dc003be74a9fa",
+            "published_at": "2026-12-04 01:30:00+00:00",
+            "retrieved_at": "2026-12-04 03:32:51.408471+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 140
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early",
+      "panel": "union",
+      "model": "catboost",
+      "label": "CatBoost",
+      "prediction": -0.3693989566876432,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Regularized boosted trees provide an independent nonlinear estimate and handle structural missing prices.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.07902519370072379
+        },
+        {
+          "label": "Electrolytic copper (1#)",
+          "value": -0.04965581886558821
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.04936028182551436
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.044000118552561134
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.04332612904310843
+        },
+        {
+          "label": "Hot-rolled steel sheet (3mm,Q235)",
+          "value": -0.02740510525834274
+        }
+      ],
+      "groups": [
+        {
+          "label": "Chemicals",
+          "value": -0.17069518137326956
+        },
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.081185930719241
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.07058563708393371
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.05351164868279913
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.05094569002463649
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": 0.021450208847463435
+        },
+        {
+          "label": "Coal and coke",
+          "value": -0.013199317523563018
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.011991672974075336
+        },
+        {
+          "label": "Building materials",
+          "value": 0.009002922596272911
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0011536288620152212
+        }
+      ],
+      "metrics": {
+        "n": 119,
+        "mae": 0.328659763935255,
+        "rmse": 0.44348969386839737,
+        "median_absolute_error": 0.2329265038830431,
+        "bias": -0.11105415849790987,
+        "maximum_absolute_error": 1.5155815719352408,
+        "directional_accuracy": 0.7394957983193278
+      },
+      "forecast_id": "5ca71c8f39a51957e92df55ebb278aa81390cb315c4878b5effb92f99decd377",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early",
+      "panel": "union",
+      "model": "xgboost",
+      "label": "XGBoost",
+      "prediction": -0.3494986295700073,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Shallow boosted trees learn nonlinear relationships between individual product-price changes and headline PPI.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.09580724686384201
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.08833056688308716
+        },
+        {
+          "label": "PVC (SG5)",
+          "value": 0.06785845011472702
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.04733915999531746
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.04341055825352669
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.041977547109127045
+        }
+      ],
+      "groups": [
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.17173342734167818
+        },
+        {
+          "label": "Chemicals",
+          "value": -0.09831632510758936
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.08645202271873131
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.06562624734942801
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.06005047110375017
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.033545509475516155
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.02859805920161307
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.0172695592045784
+        },
+        {
+          "label": "Building materials",
+          "value": 0.014782389916945249
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0044434950686991215
+        }
+      ],
+      "metrics": {
+        "n": 119,
+        "mae": 0.33181326791738014,
+        "rmse": 0.4412015573839154,
+        "median_absolute_error": 0.24853243231773375,
+        "bias": -0.105928604099743,
+        "maximum_absolute_error": 1.5125210881233215,
+        "directional_accuracy": 0.7226890756302521
+      },
+      "forecast_id": "909725b8dc189608029b14f0ef29db9e957410349bc54cdb146680ee0deaee5d",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early_carry",
+      "panel": "union",
+      "model": "lightgbm",
+      "label": "LightGBM",
+      "prediction": -0.25305849303075817,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "A strongly constrained tree booster tests an alternative way of learning product-price interactions.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.09352531647001319
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.06331025040281665
+        },
+        {
+          "label": "Datong blended coal (5800 kcal/kg)",
+          "value": 0.05096034416200309
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.04885418844465097
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.04421156672445611
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.042716261005029975
+        }
+      ],
+      "groups": [
+        {
+          "label": "Chemicals",
+          "value": -0.12846965272717134
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.11030874916263027
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.10150994793535759
+        },
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.09592644810706305
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.05930203703226056
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.01387237162755096
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.012545439244617937
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.005466157323973999
+        },
+        {
+          "label": "Building materials",
+          "value": 0.000808356931471235
+        },
+        {
+          "label": "Forest products",
+          "value": 0.0001891162499977996
+        }
+      ],
+      "metrics": {
+        "n": 116,
+        "mae": 0.3341587176799359,
+        "rmse": 0.44620793105750295,
+        "median_absolute_error": 0.2475470516938985,
+        "bias": -0.1115723587967435,
+        "maximum_absolute_error": 1.616510410822345,
+        "directional_accuracy": 0.7155172413793104
+      },
+      "forecast_id": "f29f514d0b842018c47ff5012baae572c7b14df1c90e7268d41e3184b60cf861",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ],
+        "2026-11:21-end": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+            "content_sha256": "da11c40f1d612ccff7b65e84f258740e9d5dcc65cbe315e5578dc003be74a9fa",
+            "published_at": "2026-12-04 01:30:00+00:00",
+            "retrieved_at": "2026-12-04 03:32:51.408471+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 140
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early",
+      "panel": "union",
+      "model": "lightgbm",
+      "label": "LightGBM",
+      "prediction": -0.34525414899077567,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "A strongly constrained tree booster tests an alternative way of learning product-price interactions.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.10917326340972383
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.08120479563839228
+        },
+        {
+          "label": "PVC (SG5)",
+          "value": 0.07701799397734949
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.05853502413182997
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.037582367270177185
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.03357047466386093
+        }
+      ],
+      "groups": [
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.13441474968985181
+        },
+        {
+          "label": "Chemicals",
+          "value": -0.1177160742432514
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.09584995345152886
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.06257494102151018
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.05420868208605382
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.03628092096050447
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.03302508915823144
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.01652675798885062
+        },
+        {
+          "label": "Building materials",
+          "value": 0.005418304146565173
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0037570012388858775
+        }
+      ],
+      "metrics": {
+        "n": 119,
+        "mae": 0.32708430467036775,
+        "rmse": 0.43743901291601794,
+        "median_absolute_error": 0.25132045115065094,
+        "bias": -0.10051801427839767,
+        "maximum_absolute_error": 1.6317638425220164,
+        "directional_accuracy": 0.7142857142857143
+      },
+      "forecast_id": "cfd7a6cad0bf454cda77762d6f67c68fc055c93e70f8ddf1cf9eed9437be714d",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early_carry",
+      "panel": "union",
+      "model": "catboost",
+      "label": "CatBoost",
+      "prediction": -0.3341703627329996,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Regularized boosted trees provide an independent nonlinear estimate and handle structural missing prices.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.09333956605088553
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.03631984099354238
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": -0.035511928479837834
+        },
+        {
+          "label": "Liquefied petroleum gas (LPG)",
+          "value": 0.029737734192196674
+        },
+        {
+          "label": "Electrolytic copper (1#)",
+          "value": -0.023648038171943074
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.023097978116733472
+        }
+      ],
+      "groups": [
+        {
+          "label": "Chemicals",
+          "value": -0.1650339388904125
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.053002641891646884
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.05198000114874084
+        },
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.047983964382279226
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.03799568098651716
+        },
+        {
+          "label": "Coal and coke",
+          "value": -0.015199413420784097
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.00694907951945721
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": 0.0033587613577103987
+        },
+        {
+          "label": "Building materials",
+          "value": 0.0009533571746189438
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0007656224633282082
+        }
+      ],
+      "metrics": {
+        "n": 116,
+        "mae": 0.3395535065142495,
+        "rmse": 0.45839870566114727,
+        "median_absolute_error": 0.24371720465588775,
+        "bias": -0.12767215367565185,
+        "maximum_absolute_error": 1.519976134104784,
+        "directional_accuracy": 0.7327586206896551
+      },
+      "forecast_id": "5de02acdbb6664564d1d09d2e9ee08e0ce725b897359f61df2c7637faba73e1b",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ],
+        "2026-11:21-end": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+            "content_sha256": "da11c40f1d612ccff7b65e84f258740e9d5dcc65cbe315e5578dc003be74a9fa",
+            "published_at": "2026-12-04 01:30:00+00:00",
+            "retrieved_at": "2026-12-04 03:32:51.408471+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 140
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early_carry",
+      "panel": "union",
+      "model": "ridge",
+      "label": "Product ridge",
+      "prediction": -0.3489951806565101,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Regularized linear regression uses observed-value scaling, fold-local product eligibility and chronological tuning. Sparse missing inputs map to the observed training mean.",
+      "products": [],
+      "groups": [],
+      "metrics": {
+        "n": 116,
+        "mae": 0.27987246901274865,
+        "rmse": 0.37953031074182936,
+        "median_absolute_error": 0.19429326272959194,
+        "bias": -0.1123425543000137,
+        "maximum_absolute_error": 1.2403090807956036,
+        "directional_accuracy": 0.7327586206896551
+      },
+      "forecast_id": "56798d38e6798bdff709455acf2d122a5f1aa351a536ab531c06e1817ea2e943",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ],
+        "2026-11:21-end": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+            "content_sha256": "da11c40f1d612ccff7b65e84f258740e9d5dcc65cbe315e5578dc003be74a9fa",
+            "published_at": "2026-12-04 01:30:00+00:00",
+            "retrieved_at": "2026-12-04 03:32:51.408471+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 140
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early",
+      "panel": "union",
+      "model": "ridge",
+      "label": "Product ridge",
+      "prediction": -0.650075186811012,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Regularized linear regression uses observed-value scaling, fold-local product eligibility and chronological tuning. Sparse missing inputs map to the observed training mean.",
+      "products": [],
+      "groups": [],
+      "metrics": {
+        "n": 119,
+        "mae": 0.2534204647305919,
+        "rmse": 0.3362702350161319,
+        "median_absolute_error": 0.1860176646212477,
+        "bias": -0.08290875692373857,
+        "maximum_absolute_error": 0.9869218925410199,
+        "directional_accuracy": 0.7394957983193278
+      },
+      "forecast_id": "164604fde957d0d44c7cd1813d975fed521f3b1f2f352b06ecccf32b48ef98fa",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 143
+    },
+    {
+      "month": "2026-12",
+      "month_label": "December 2026",
+      "timing": "early_carry",
+      "panel": "union",
+      "model": "xgboost",
+      "label": "XGBoost",
+      "prediction": -0.324644535779953,
+      "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+      "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+      "explanation": "Shallow boosted trees learn nonlinear relationships between individual product-price changes and headline PPI.",
+      "products": [
+        {
+          "label": "Benzene (petroleum-derived,industrial grade)",
+          "value": -0.11575526744127274
+        },
+        {
+          "label": "Diesel (0#China VI)",
+          "value": -0.05809754505753517
+        },
+        {
+          "label": "Datong blended coal (5800 kcal/kg)",
+          "value": 0.053158871829509735
+        },
+        {
+          "label": "PVC (SG5)",
+          "value": 0.04451718181371689
+        },
+        {
+          "label": "Methanol (premium grade)",
+          "value": -0.038478560745716095
+        },
+        {
+          "label": "Glyphosate herbicide (glyphosate,95%technical grade)",
+          "value": -0.037093888968229294
+        }
+      ],
+      "groups": [
+        {
+          "label": "Chemicals",
+          "value": -0.15888275357428938
+        },
+        {
+          "label": "Coal and coke",
+          "value": 0.09183982555987313
+        },
+        {
+          "label": "Agricultural inputs",
+          "value": -0.08303819829598069
+        },
+        {
+          "label": "Petroleum and natural gas",
+          "value": -0.07906077650841326
+        },
+        {
+          "label": "Ferrous metals",
+          "value": -0.07702187314862385
+        },
+        {
+          "label": "Non-ferrous metals",
+          "value": -0.026692785293562338
+        },
+        {
+          "label": "Non-metallic mineral products",
+          "value": -0.015313767682528123
+        },
+        {
+          "label": "Agricultural products",
+          "value": 0.004254999745171517
+        },
+        {
+          "label": "Forest products",
+          "value": -0.0041138536762446165
+        },
+        {
+          "label": "Building materials",
+          "value": 0.0002076140372082591
+        }
+      ],
+      "metrics": {
+        "n": 116,
+        "mae": 0.33983959511709233,
+        "rmse": 0.454553902307626,
+        "median_absolute_error": 0.26313911788165567,
+        "bias": -0.11848237747246207,
+        "maximum_absolute_error": 1.5904871225357056,
+        "directional_accuracy": 0.6982758620689655
+      },
+      "forecast_id": "f18b8450ce4cfbe5e74a0f389ac579763acae3453b4025fbdfe61e2ba8032421",
+      "data_cutoff": "2026-12-14 01:30:00+00:00",
+      "status": "frozen_pre_release_candidate",
+      "sources": {
+        "2026-12:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261214_1966062.html",
+            "content_sha256": "ac905e95058c6d6276c0e41aaaa9afab25ffd78dd4c2e59c3aee1062e9ed6b0a",
+            "published_at": "2026-12-14 01:30:00+00:00",
+            "retrieved_at": "2026-12-14 17:56:44.251359+00:00"
+          }
+        ],
+        "2026-11:1-10": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261113_1965820.html",
+            "content_sha256": "29f8f56a31bb6ba6dda9ad2ea4f291a374abc61230118901f94ac5f4f0c0eac4",
+            "published_at": "2026-11-14 01:30:00+00:00",
+            "retrieved_at": "2026-11-14 09:19:46.426114+00:00"
+          }
+        ],
+        "2026-11:21-end": [
+          {
+            "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261203_1966001.html",
+            "content_sha256": "da11c40f1d612ccff7b65e84f258740e9d5dcc65cbe315e5578dc003be74a9fa",
+            "published_at": "2026-12-04 01:30:00+00:00",
+            "retrieved_at": "2026-12-04 03:32:51.408471+00:00"
+          }
+        ]
+      },
+      "imputations": {},
+      "training_start": "2014-02",
+      "training_end": "2026-08",
+      "training_rows": 140
     }
   ],
   "actuals": [
@@ -10212,112 +11264,63 @@
   ],
   "schema_version": 1,
   "quality": {
-    "forecast_month": "2026-11",
-    "checked_as_of": "2026-12-14T00:34:32.352481+08:00",
+    "forecast_month": "2026-12",
+    "checked_as_of": "2026-12-15T01:56:46.557066+08:00",
     "models": [
       {
-        "model": "economic_ml_hybrid",
-        "variant": "twentieth",
+        "model": "ridge",
+        "variant": "early",
         "panel": "union",
-        "prediction": -0.33275514413467744,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.26768055434063154,
-        "recent_12_calendar_month_mae": 0.3640847187014423,
+        "prediction": -0.650075186811012,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+        "used_products": 42,
+        "learned_features": 75,
+        "outside_training_range": 0,
+        "short_history_features": 0,
+        "outside_features": [],
+        "short_features": [],
+        "short_history_counts": {},
+        "historical_mae": 0.2534204647305919,
+        "recent_12_calendar_month_mae": 0.3006007123635808,
         "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
+        "historical_forecast_months": 119,
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
-        "model": "catboost",
-        "variant": "final",
+        "model": "ridge",
+        "variant": "early_carry",
         "panel": "union",
-        "prediction": -0.3716776022156199,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.3262289843263096,
-        "recent_12_calendar_month_mae": 0.4845346356074694,
-        "recent_forecast_months": 8,
-        "historical_forecast_months": 107,
+        "prediction": -0.3489951806565101,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+        "used_products": 82,
+        "learned_features": 148,
+        "outside_training_range": 0,
+        "short_history_features": 0,
+        "outside_features": [],
+        "short_features": [],
+        "short_history_counts": {},
+        "historical_mae": 0.27987246901274865,
+        "recent_12_calendar_month_mae": 0.36138615186882656,
+        "recent_forecast_months": 10,
+        "historical_forecast_months": 116,
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
         "model": "catboost",
         "variant": "early",
         "panel": "union",
-        "prediction": -0.15208034187798403,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
+        "prediction": -0.3693989566876432,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
         "used_products": 50,
         "learned_features": 86,
-        "outside_training_range": 4,
+        "outside_training_range": 2,
         "short_history_features": 8,
         "outside_features": [
           "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
+          "price__p_c67eb545eaecb876"
         ],
         "short_features": [
           "price__p_09cb91d919e19c81",
@@ -10346,592 +11349,21 @@
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
-        "model": "histgb",
-        "variant": "early",
-        "panel": "union",
-        "prediction": 0.11282103434070109,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 7,
-          "price__p_15e2359392c5042c": 7,
-          "price__p_369ce465f81b2b58": 7,
-          "price__p_4868c8af6ebb3048": 7,
-          "price__p_8f97282e97de7a9b": 7,
-          "price__p_b4735e773b7401fc": 7,
-          "price__p_c67eb545eaecb876": 7,
-          "price__p_d03f48cac90afd53": 7
-        },
-        "historical_mae": 0.3408795876862391,
-        "recent_12_calendar_month_mae": 0.40916096458627366,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 119,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "histgb",
-        "variant": "twentieth",
-        "panel": "stable",
-        "prediction": -0.34402838014125864,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 25,
-        "learned_features": 25,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.33510659077982946,
-        "recent_12_calendar_month_mae": 0.404665267152719,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "random_forest",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.22668526320233046,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.356512995716237,
-        "recent_12_calendar_month_mae": 0.4692666749074901,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "xgboost",
-        "variant": "twentieth",
-        "panel": "stable",
-        "prediction": -0.4163323640823364,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 25,
-        "learned_features": 25,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.33274117956504873,
-        "recent_12_calendar_month_mae": 0.4223196231387556,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "histgb",
-        "variant": "final",
-        "panel": "union",
-        "prediction": -0.23136647883512668,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.3276569521866327,
-        "recent_12_calendar_month_mae": 0.4980392866462021,
-        "recent_forecast_months": 8,
-        "historical_forecast_months": 107,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
         "model": "catboost",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.39623019261553394,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.34291850619448727,
-        "recent_12_calendar_month_mae": 0.49555896666535054,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "histgb",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.15498254521359162,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.3491513687788056,
-        "recent_12_calendar_month_mae": 0.45601743114662063,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "ridge",
-        "variant": "twentieth",
-        "panel": "stable",
-        "prediction": -0.3640610952328982,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 25,
-        "learned_features": 25,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.28203630139208125,
-        "recent_12_calendar_month_mae": 0.3170092365029888,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "ridge",
         "variant": "early_carry",
         "panel": "union",
-        "prediction": -0.07231232688013356,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 82,
-        "learned_features": 148,
-        "outside_training_range": 1,
-        "short_history_features": 0,
-        "outside_features": [
-          "carry__p_7bbab6017e1fb60b"
-        ],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.27987246901274865,
-        "recent_12_calendar_month_mae": 0.36138615186882656,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 116,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "ridge",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.23337095837450275,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 42,
-        "learned_features": 78,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.2762470982336666,
-        "recent_12_calendar_month_mae": 0.33425699754788335,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "lightgbm",
-        "variant": "early",
-        "panel": "union",
-        "prediction": 0.13151692603731838,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 7,
-          "price__p_15e2359392c5042c": 7,
-          "price__p_369ce465f81b2b58": 7,
-          "price__p_4868c8af6ebb3048": 7,
-          "price__p_8f97282e97de7a9b": 7,
-          "price__p_b4735e773b7401fc": 7,
-          "price__p_c67eb545eaecb876": 7,
-          "price__p_d03f48cac90afd53": 7
-        },
-        "historical_mae": 0.32708430467036775,
-        "recent_12_calendar_month_mae": 0.4096551853943663,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 119,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "catboost",
-        "variant": "twentieth",
-        "panel": "stable",
-        "prediction": -0.3366916269971723,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 25,
-        "learned_features": 25,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.33314869295486277,
-        "recent_12_calendar_month_mae": 0.4042185791891596,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "xgboost",
-        "variant": "early",
-        "panel": "union",
-        "prediction": 0.10560943186283112,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 7,
-          "price__p_15e2359392c5042c": 7,
-          "price__p_369ce465f81b2b58": 7,
-          "price__p_4868c8af6ebb3048": 7,
-          "price__p_8f97282e97de7a9b": 7,
-          "price__p_b4735e773b7401fc": 7,
-          "price__p_c67eb545eaecb876": 7,
-          "price__p_d03f48cac90afd53": 7
-        },
-        "historical_mae": 0.33181326791738014,
-        "recent_12_calendar_month_mae": 0.4417171668633818,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 119,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "ridge",
-        "variant": "early",
-        "panel": "union",
-        "prediction": -0.06458834960644366,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 42,
-        "learned_features": 75,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.2534204647305919,
-        "recent_12_calendar_month_mae": 0.3006007123635808,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 119,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "histgb",
-        "variant": "early_carry",
-        "panel": "union",
-        "prediction": -0.005748242497185519,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
+        "prediction": -0.3341703627329996,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
         "used_products": 100,
         "learned_features": 172,
-        "outside_training_range": 6,
+        "outside_training_range": 5,
         "short_history_features": 16,
         "outside_features": [
           "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
           "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53",
-          "carry__p_7bbab6017e1fb60b",
-          "carry__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53",
-          "carry__p_09cb91d919e19c81",
-          "carry__p_15e2359392c5042c",
-          "carry__p_369ce465f81b2b58",
           "carry__p_4868c8af6ebb3048",
-          "carry__p_8f97282e97de7a9b",
-          "carry__p_b4735e773b7401fc",
           "carry__p_c67eb545eaecb876",
-          "carry__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 7,
-          "price__p_15e2359392c5042c": 7,
-          "price__p_369ce465f81b2b58": 7,
-          "price__p_4868c8af6ebb3048": 7,
-          "price__p_8f97282e97de7a9b": 7,
-          "price__p_b4735e773b7401fc": 7,
-          "price__p_c67eb545eaecb876": 7,
-          "price__p_d03f48cac90afd53": 7,
-          "carry__p_09cb91d919e19c81": 7,
-          "carry__p_15e2359392c5042c": 7,
-          "carry__p_369ce465f81b2b58": 7,
-          "carry__p_4868c8af6ebb3048": 7,
-          "carry__p_8f97282e97de7a9b": 7,
-          "carry__p_b4735e773b7401fc": 7,
-          "carry__p_c67eb545eaecb876": 7,
-          "carry__p_d03f48cac90afd53": 7
-        },
-        "historical_mae": 0.34822204797637657,
-        "recent_12_calendar_month_mae": 0.4097951499492569,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 116,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "ridge",
-        "variant": "final",
-        "panel": "union",
-        "prediction": -0.1803992242649307,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 40,
-        "learned_features": 69,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.2459545344493116,
-        "recent_12_calendar_month_mae": 0.3367790692937469,
-        "recent_forecast_months": 8,
-        "historical_forecast_months": 107,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "xgboost",
-        "variant": "final",
-        "panel": "union",
-        "prediction": -0.16558720171451569,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 4,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.32852687620575255,
-        "recent_12_calendar_month_mae": 0.46852815544698384,
-        "recent_forecast_months": 8,
-        "historical_forecast_months": 107,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "catboost",
-        "variant": "early_carry",
-        "panel": "union",
-        "prediction": -0.217687586458626,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
-        "used_products": 100,
-        "learned_features": 172,
-        "outside_training_range": 6,
-        "short_history_features": 16,
-        "outside_features": [
-          "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53",
-          "carry__p_7bbab6017e1fb60b",
           "carry__p_d03f48cac90afd53"
         ],
         "short_features": [
@@ -10977,41 +11409,19 @@
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
-        "model": "lightgbm",
-        "variant": "twentieth",
-        "panel": "stable",
-        "prediction": -0.37073841890704445,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 25,
-        "learned_features": 25,
-        "outside_training_range": 0,
-        "short_history_features": 0,
-        "outside_features": [],
-        "short_features": [],
-        "short_history_counts": {},
-        "historical_mae": 0.32799480833641836,
-        "recent_12_calendar_month_mae": 0.3985951270603712,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "lightgbm",
-        "variant": "final",
+        "model": "histgb",
+        "variant": "early",
         "panel": "union",
-        "prediction": -0.21067493997116787,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
+        "prediction": -0.3183814167406403,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
         "used_products": 50,
         "learned_features": 86,
-        "outside_training_range": 4,
+        "outside_training_range": 2,
         "short_history_features": 8,
         "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
+          "price__p_369ce465f81b2b58",
+          "price__p_c67eb545eaecb876"
         ],
         "short_features": [
           "price__p_09cb91d919e19c81",
@@ -11024,38 +11434,95 @@
           "price__p_d03f48cac90afd53"
         ],
         "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
+          "price__p_09cb91d919e19c81": 7,
+          "price__p_15e2359392c5042c": 7,
+          "price__p_369ce465f81b2b58": 7,
+          "price__p_4868c8af6ebb3048": 7,
+          "price__p_8f97282e97de7a9b": 7,
+          "price__p_b4735e773b7401fc": 7,
+          "price__p_c67eb545eaecb876": 7,
+          "price__p_d03f48cac90afd53": 7
         },
-        "historical_mae": 0.3293763267515431,
-        "recent_12_calendar_month_mae": 0.4820214726364648,
-        "recent_forecast_months": 8,
-        "historical_forecast_months": 107,
+        "historical_mae": 0.3408795876862391,
+        "recent_12_calendar_month_mae": 0.40916096458627366,
+        "recent_forecast_months": 10,
+        "historical_forecast_months": 119,
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
-        "model": "lightgbm",
-        "variant": "twentieth",
+        "model": "histgb",
+        "variant": "early_carry",
         "panel": "union",
-        "prediction": -0.19136499266395934,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
+        "prediction": -0.1917284376805848,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+        "used_products": 100,
+        "learned_features": 172,
         "outside_training_range": 5,
-        "short_history_features": 8,
+        "short_history_features": 16,
         "outside_features": [
+          "price__p_369ce465f81b2b58",
+          "price__p_c67eb545eaecb876",
+          "carry__p_4868c8af6ebb3048",
+          "carry__p_c67eb545eaecb876",
+          "carry__p_d03f48cac90afd53"
+        ],
+        "short_features": [
           "price__p_09cb91d919e19c81",
           "price__p_15e2359392c5042c",
+          "price__p_369ce465f81b2b58",
+          "price__p_4868c8af6ebb3048",
+          "price__p_8f97282e97de7a9b",
           "price__p_b4735e773b7401fc",
           "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
+          "price__p_d03f48cac90afd53",
+          "carry__p_09cb91d919e19c81",
+          "carry__p_15e2359392c5042c",
+          "carry__p_369ce465f81b2b58",
+          "carry__p_4868c8af6ebb3048",
+          "carry__p_8f97282e97de7a9b",
+          "carry__p_b4735e773b7401fc",
+          "carry__p_c67eb545eaecb876",
+          "carry__p_d03f48cac90afd53"
+        ],
+        "short_history_counts": {
+          "price__p_09cb91d919e19c81": 7,
+          "price__p_15e2359392c5042c": 7,
+          "price__p_369ce465f81b2b58": 7,
+          "price__p_4868c8af6ebb3048": 7,
+          "price__p_8f97282e97de7a9b": 7,
+          "price__p_b4735e773b7401fc": 7,
+          "price__p_c67eb545eaecb876": 7,
+          "price__p_d03f48cac90afd53": 7,
+          "carry__p_09cb91d919e19c81": 7,
+          "carry__p_15e2359392c5042c": 7,
+          "carry__p_369ce465f81b2b58": 7,
+          "carry__p_4868c8af6ebb3048": 7,
+          "carry__p_8f97282e97de7a9b": 7,
+          "carry__p_b4735e773b7401fc": 7,
+          "carry__p_c67eb545eaecb876": 7,
+          "carry__p_d03f48cac90afd53": 7
+        },
+        "historical_mae": 0.34822204797637657,
+        "recent_12_calendar_month_mae": 0.4097951499492569,
+        "recent_forecast_months": 10,
+        "historical_forecast_months": 116,
+        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
+      },
+      {
+        "model": "xgboost",
+        "variant": "early",
+        "panel": "union",
+        "prediction": -0.3494986295700073,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+        "used_products": 50,
+        "learned_features": 86,
+        "outside_training_range": 2,
+        "short_history_features": 8,
+        "outside_features": [
+          "price__p_369ce465f81b2b58",
+          "price__p_c67eb545eaecb876"
         ],
         "short_features": [
           "price__p_09cb91d919e19c81",
@@ -11068,38 +11535,78 @@
           "price__p_d03f48cac90afd53"
         ],
         "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
+          "price__p_09cb91d919e19c81": 7,
+          "price__p_15e2359392c5042c": 7,
+          "price__p_369ce465f81b2b58": 7,
+          "price__p_4868c8af6ebb3048": 7,
+          "price__p_8f97282e97de7a9b": 7,
+          "price__p_b4735e773b7401fc": 7,
+          "price__p_c67eb545eaecb876": 7,
+          "price__p_d03f48cac90afd53": 7
         },
-        "historical_mae": 0.3390857858759585,
-        "recent_12_calendar_month_mae": 0.4363611904543611,
+        "historical_mae": 0.33181326791738014,
+        "recent_12_calendar_month_mae": 0.4417171668633818,
         "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
+        "historical_forecast_months": 119,
+        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
+      },
+      {
+        "model": "lightgbm",
+        "variant": "early",
+        "panel": "union",
+        "prediction": -0.34525414899077567,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
+        "used_products": 50,
+        "learned_features": 86,
+        "outside_training_range": 2,
+        "short_history_features": 8,
+        "outside_features": [
+          "price__p_369ce465f81b2b58",
+          "price__p_c67eb545eaecb876"
+        ],
+        "short_features": [
+          "price__p_09cb91d919e19c81",
+          "price__p_15e2359392c5042c",
+          "price__p_369ce465f81b2b58",
+          "price__p_4868c8af6ebb3048",
+          "price__p_8f97282e97de7a9b",
+          "price__p_b4735e773b7401fc",
+          "price__p_c67eb545eaecb876",
+          "price__p_d03f48cac90afd53"
+        ],
+        "short_history_counts": {
+          "price__p_09cb91d919e19c81": 7,
+          "price__p_15e2359392c5042c": 7,
+          "price__p_369ce465f81b2b58": 7,
+          "price__p_4868c8af6ebb3048": 7,
+          "price__p_8f97282e97de7a9b": 7,
+          "price__p_b4735e773b7401fc": 7,
+          "price__p_c67eb545eaecb876": 7,
+          "price__p_d03f48cac90afd53": 7
+        },
+        "historical_mae": 0.32708430467036775,
+        "recent_12_calendar_month_mae": 0.4096551853943663,
+        "recent_forecast_months": 10,
+        "historical_forecast_months": 119,
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
         "model": "xgboost",
         "variant": "early_carry",
         "panel": "union",
-        "prediction": 0.0290025994181633,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
+        "prediction": -0.324644535779953,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
         "used_products": 100,
         "learned_features": 172,
-        "outside_training_range": 6,
+        "outside_training_range": 5,
         "short_history_features": 16,
         "outside_features": [
           "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
           "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53",
-          "carry__p_7bbab6017e1fb60b",
+          "carry__p_4868c8af6ebb3048",
+          "carry__p_c67eb545eaecb876",
           "carry__p_d03f48cac90afd53"
         ],
         "short_features": [
@@ -11145,66 +11652,21 @@
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       },
       {
-        "model": "direct_tracker",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -3.458164802021077,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 2.0382733011114555,
-        "recent_12_calendar_month_mae": 1.0219238647983682,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
         "model": "lightgbm",
         "variant": "early_carry",
         "panel": "union",
-        "prediction": -0.007330793034610055,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-12-01T02:53:19.012030+08:00",
+        "prediction": -0.25305849303075817,
+        "forecast_month": "2026-12",
+        "frozen_at": "2026-12-15T01:56:46.557066+08:00",
         "used_products": 100,
         "learned_features": 172,
-        "outside_training_range": 6,
+        "outside_training_range": 5,
         "short_history_features": 16,
         "outside_features": [
           "price__p_369ce465f81b2b58",
-          "price__p_b4735e773b7401fc",
           "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53",
-          "carry__p_7bbab6017e1fb60b",
+          "carry__p_4868c8af6ebb3048",
+          "carry__p_c67eb545eaecb876",
           "carry__p_d03f48cac90afd53"
         ],
         "short_features": [
@@ -11248,127 +11710,25 @@
         "recent_forecast_months": 10,
         "historical_forecast_months": 116,
         "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "sector_first",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.16186607900435376,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.2548364015977604,
-        "recent_12_calendar_month_mae": 0.3793249162754041,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
-      },
-      {
-        "model": "xgboost",
-        "variant": "twentieth",
-        "panel": "union",
-        "prediction": -0.26044967770576477,
-        "forecast_month": "2026-11",
-        "frozen_at": "2026-11-26T19:26:15.304261+08:00",
-        "used_products": 50,
-        "learned_features": 86,
-        "outside_training_range": 5,
-        "short_history_features": 8,
-        "outside_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_features": [
-          "price__p_09cb91d919e19c81",
-          "price__p_15e2359392c5042c",
-          "price__p_369ce465f81b2b58",
-          "price__p_4868c8af6ebb3048",
-          "price__p_8f97282e97de7a9b",
-          "price__p_b4735e773b7401fc",
-          "price__p_c67eb545eaecb876",
-          "price__p_d03f48cac90afd53"
-        ],
-        "short_history_counts": {
-          "price__p_09cb91d919e19c81": 5,
-          "price__p_15e2359392c5042c": 5,
-          "price__p_369ce465f81b2b58": 5,
-          "price__p_4868c8af6ebb3048": 5,
-          "price__p_8f97282e97de7a9b": 5,
-          "price__p_b4735e773b7401fc": 5,
-          "price__p_c67eb545eaecb876": 5,
-          "price__p_d03f48cac90afd53": 5
-        },
-        "historical_mae": 0.347994445802077,
-        "recent_12_calendar_month_mae": 0.4485653211176396,
-        "recent_forecast_months": 10,
-        "historical_forecast_months": 115,
-        "checks": "artifact hash, feature identity, source cutoff and training cutoff passed"
       }
     ],
     "booster_summaries": [
       {
-        "variant": "twentieth",
-        "n": 4,
-        "median": -0.22590733518486206,
-        "minimum": -0.39623019261553394,
-        "maximum": -0.15498254521359162
-      },
-      {
-        "variant": "final",
-        "n": 4,
-        "median": -0.22102070940314728,
-        "minimum": -0.3716776022156199,
-        "maximum": -0.16558720171451569
-      },
-      {
         "variant": "early",
         "n": 4,
-        "median": 0.1092152331017661,
-        "minimum": -0.15208034187798403,
-        "maximum": 0.13151692603731838
+        "median": -0.3473763892803915,
+        "minimum": -0.3693989566876432,
+        "maximum": -0.3183814167406403
       },
       {
         "variant": "early_carry",
         "n": 4,
-        "median": -0.006539517765897787,
-        "minimum": -0.217687586458626,
-        "maximum": 0.0290025994181633
+        "median": -0.2888515144053556,
+        "minimum": -0.3341703627329996,
+        "maximum": -0.1917284376805848
       }
     ],
-    "ridge_panel_gap_pp": 0.13069013685839545,
+    "ridge_panel_gap_pp": null,
     "prospective_rankings_established": false
   },
   "adaptive": {
