@@ -1,6 +1,6 @@
 {
   "forecast_month": "2026-12",
-  "checked_as_of": "2026-12-15T01:56:46.557066+08:00",
+  "checked_as_of": "2026-12-15T01:57:01.725057+08:00",
   "models": [
     {
       "model": "ridge",
