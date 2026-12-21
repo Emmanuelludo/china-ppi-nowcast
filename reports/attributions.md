@@ -34,7 +34,7 @@ Baseline: **+0.0294 pp** · Forecast: **-0.369% MoM**
 | Building materials | +0.0090 |
 | Forest products | -0.0012 |
 
-[Full attribution record](../data/product/vintages/2026-12/5ca71c8f39a51957e92d/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/4c285fcce8d86ebb8282/shap.json)
 
 ## HistGradientBoosting — Early month
 
@@ -64,7 +64,7 @@ Baseline: **+0.0303 pp** · Forecast: **-0.318% MoM**
 | Building materials | +0.0108 |
 | Forest products | -0.0007 |
 
-[Full attribution record](../data/product/vintages/2026-12/6904d828c9d95cfa7a3a/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/feb43d17790715889c7c/shap.json)
 
 ## LightGBM — Early month
 
@@ -94,7 +94,7 @@ Baseline: **+0.0292 pp** · Forecast: **-0.345% MoM**
 | Building materials | +0.0054 |
 | Forest products | -0.0038 |
 
-[Full attribution record](../data/product/vintages/2026-12/cfd7a6cad0bf454cda77/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/706f068a61ae90df9ed9/shap.json)
 
 ## XGBoost — Early month
 
@@ -124,7 +124,7 @@ Baseline: **+0.0245 pp** · Forecast: **-0.349% MoM**
 | Building materials | +0.0148 |
 | Forest products | -0.0044 |
 
-[Full attribution record](../data/product/vintages/2026-12/909725b8dc189608029b/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/15e285dcef53948e4176/shap.json)
 
 ## CatBoost — Early + carry-in
 
@@ -154,7 +154,7 @@ Baseline: **+0.0265 pp** · Forecast: **-0.334% MoM**
 | Building materials | +0.0010 |
 | Forest products | -0.0008 |
 
-[Full attribution record](../data/product/vintages/2026-12/5de02acdbb6664564d1d/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/3af846175a6c9472d702/shap.json)
 
 ## HistGradientBoosting — Early + carry-in
 
@@ -184,7 +184,7 @@ Baseline: **+0.0280 pp** · Forecast: **-0.192% MoM**
 | Building materials | +0.0096 |
 | Non-ferrous metals | -0.0082 |
 
-[Full attribution record](../data/product/vintages/2026-12/8a28e1429f125e405b88/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/affb2e4dc0b1757dfe73/shap.json)
 
 ## LightGBM — Early + carry-in
 
@@ -214,7 +214,7 @@ Baseline: **+0.0276 pp** · Forecast: **-0.253% MoM**
 | Building materials | +0.0008 |
 | Forest products | +0.0002 |
 
-[Full attribution record](../data/product/vintages/2026-12/f29f514d0b842018c47f/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/448c96268275078a00fc/shap.json)
 
 ## XGBoost — Early + carry-in
 
@@ -244,4 +244,4 @@ Baseline: **+0.0232 pp** · Forecast: **-0.325% MoM**
 | Forest products | -0.0041 |
 | Building materials | +0.0002 |
 
-[Full attribution record](../data/product/vintages/2026-12/f18b8450ce4cfbe5e74a/shap.json)
+[Full attribution record](../data/product/vintages/2026-12/7c494f9dfaffd28e04f9/shap.json)
