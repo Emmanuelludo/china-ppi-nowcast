@@ -1,6 +1,6 @@
 {
   "forecast_month": "2026-12",
-  "checked_as_of": "2026-12-23T17:02:20.837710+08:00",
+  "checked_as_of": "2026-12-23T17:02:33.926171+08:00",
   "models": [
     {
       "model": "xgboost",
