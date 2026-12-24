@@ -1,6 +1,6 @@
 {
   "forecast_month": "2026-12",
-  "checked_as_of": "2026-12-24T17:14:47.916907+08:00",
+  "checked_as_of": "2026-12-24T17:14:58.884464+08:00",
   "models": [
     {
       "model": "catboost",
