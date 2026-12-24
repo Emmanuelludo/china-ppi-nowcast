@@ -1,0 +1,40 @@
+{
+  "forecast_id": "f6e330fc904c27802f68be3ff146a0deffe6dcb01188cfc74b6cc306960bbd50",
+  "target_month": "2026-12",
+  "as_of": "2026-12-24T17:14:47.916907+08:00",
+  "variant": "final",
+  "model": "ridge",
+  "panel": "union",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "feature_version": "product-log-v3",
+  "feature_hash": "47e42b802789d7d2c829dead50049dcbb3f620b772b97845978c6e323de6f012",
+  "basket_versions": [
+    "basket_b9b653963c9d"
+  ],
+  "prediction_mom": -0.794802575007292,
+  "implied_yoy": null,
+  "implied_yoy_status": "requires verified official index path",
+  "data_cutoff": "2026-12-24 01:30:00+00:00",
+  "hyperparameters": {
+    "alpha": 25.0,
+    "min_observations": 24,
+    "scale_floor": 1.0,
+    "stable": false
+  },
+  "training_end": "2026-08",
+  "git_commit": "08f84f9f20fab7c294edf3f0d2a9bd3c34c1354a",
+  "status": "frozen_pre_release_candidate",
+  "imputations": {},
+  "unseen_training_features": [
+    "price__p_09cb91d919e19c81",
+    "price__p_15e2359392c5042c",
+    "price__p_175e0c5b4d6a8cd9",
+    "price__p_369ce465f81b2b58",
+    "price__p_4868c8af6ebb3048",
+    "price__p_8f97282e97de7a9b",
+    "price__p_b4735e773b7401fc",
+    "price__p_bd3edefacd71ccb9",
+    "price__p_c67eb545eaecb876",
+    "price__p_d03f48cac90afd53"
+  ]
+}

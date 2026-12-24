@@ -1,0 +1,24 @@
+{
+  "forecast_id": "c496b35dfce869e4eb494f28a16da97919e8309d269a46ebfdd2fad195efeebc",
+  "target_month": "2026-12",
+  "as_of": "2026-12-24T17:14:47.916907+08:00",
+  "variant": "twentieth",
+  "model": "direct_tracker",
+  "panel": "union",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "feature_version": "product-log-v3",
+  "feature_hash": "f339cee58a565885b9c7813fba61ab34fc881eae3941fcdb08fe928155ed33f6",
+  "basket_versions": [
+    "basket_b9b653963c9d"
+  ],
+  "prediction_mom": -3.0964096130622587,
+  "implied_yoy": null,
+  "implied_yoy_status": "requires verified official index path",
+  "data_cutoff": "2026-12-24 01:30:00+00:00",
+  "hyperparameters": {},
+  "training_end": "2026-08",
+  "git_commit": "08f84f9f20fab7c294edf3f0d2a9bd3c34c1354a",
+  "status": "frozen_pre_release_candidate",
+  "imputations": {},
+  "unseen_training_features": []
+}

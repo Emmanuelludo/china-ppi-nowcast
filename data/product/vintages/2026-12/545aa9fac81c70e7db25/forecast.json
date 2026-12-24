@@ -1,0 +1,36 @@
+{
+  "forecast_id": "545aa9fac81c70e7db25b9452b345440777cafb8136a6b833b2d4cef93d36d25",
+  "target_month": "2026-12",
+  "as_of": "2026-12-24T17:14:47.916907+08:00",
+  "variant": "final",
+  "model": "catboost",
+  "panel": "union",
+  "model_version": "product-ridge-v2-3200ca1610c2d8e9",
+  "feature_version": "product-log-v3",
+  "feature_hash": "47e42b802789d7d2c829dead50049dcbb3f620b772b97845978c6e323de6f012",
+  "basket_versions": [
+    "basket_b9b653963c9d"
+  ],
+  "prediction_mom": -0.46418388026384777,
+  "implied_yoy": null,
+  "implied_yoy_status": "requires verified official index path",
+  "data_cutoff": "2026-12-24 01:30:00+00:00",
+  "hyperparameters": {
+    "iterations": 150,
+    "learning_rate": 0.04,
+    "depth": 2,
+    "l2_leaf_reg": 5.0,
+    "loss_function": "RMSE",
+    "nan_mode": "Min",
+    "thread_count": 1,
+    "random_seed": 20260916,
+    "verbose": false,
+    "random_strength": 1,
+    "allow_writing_files": false
+  },
+  "training_end": "2026-08",
+  "git_commit": "08f84f9f20fab7c294edf3f0d2a9bd3c34c1354a",
+  "status": "frozen_pre_release_candidate",
+  "imputations": {},
+  "unseen_training_features": []
+}
