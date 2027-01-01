@@ -4,6 +4,8 @@
 
 Model range **-0.67% to -0.48%**.
 
+January 2027 forecast pending the 11–20 price window.
+
 [Open the live dashboard](https://emmanuelludo.github.io/china-ppi-nowcast/)
 
 | Month | Median | Model range | Official PPI | Error (pp) |
