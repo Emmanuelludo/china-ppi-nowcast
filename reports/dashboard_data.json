@@ -1,7 +1,7 @@
 {
   "requested_month": "2027-01",
   "requested_label": "January 2027",
-  "refreshed": "2027-01-02T17:32:57.673152+08:00",
+  "refreshed": "2027-01-02T17:33:10.874770+08:00",
   "latest_month": "2026-12",
   "months": [
     {
@@ -13115,7 +13115,7 @@
   "schema_version": 1,
   "quality": {
     "forecast_month": "2026-12",
-    "checked_as_of": "2027-01-02T17:32:57.673152+08:00",
+    "checked_as_of": "2027-01-02T17:33:10.874770+08:00",
     "models": [
       {
         "model": "catboost",
